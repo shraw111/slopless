@@ -15,11 +15,11 @@
 <link rel="preconnect" href="https://i.ytimg.com">
 <script>window.__ytReady = new Promise((r) => { window.onYouTubeIframeAPIReady = r; });</script>
 <script async src="https://www.youtube.com/iframe_api"></script>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0b0c'/%3E%3Cpath d='M6 20h4l3-9 4 13 3-8h6' fill='none' stroke='%23e8ff6b' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0b0c'/%3E%3Cpath d='M6 20h4l3-9 4 13 3-8h6' fill='none' stroke='%23ffb547' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <style>
   :root {
     --bg: #0b0b0c; --card: #121214; --text: #f4f4f2; --muted: #9a9a96; --line: rgba(255,255,255,.12);
-    --accent: #e8ff6b; --accent-text: #0b0b0c; --chip: rgba(255,255,255,.08);
+    --accent: #ffb547; --accent-text: #1a1000; --chip: rgba(255,255,255,.08);
     --top: calc(env(safe-area-inset-top) + 56px);
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -94,9 +94,15 @@
     overflow: hidden; }
   .src b { color: var(--text); font-weight: 600; }
   .num { color: var(--text); font-weight: 700; }
+  .sg-l { display: grid; gap: 6px; margin: 12px 0; font-weight: 600; font-size: 14px; }
+  .sg-l span { color: var(--muted); font-weight: 500; }
+  .sg-l input, .sg-l textarea { font: inherit; font-weight: 500; color: var(--text); background: rgba(255,255,255,.07);
+    border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; resize: vertical; }
+  .sg-open { margin-top: 22px; }
+  @media (min-width: 900px) { #sheet > * { max-width: 760px; margin-left: auto; margin-right: auto; } }
   .chip.streak { display: inline-flex; align-items: center; gap: 3px; color: var(--muted); }
   .chip.streak svg { width: 15px; height: 15px; fill: currentColor; }
-  .chip.streak.on { color: #ffb74a; }
+  .chip.streak.on { color: var(--accent); }
   .chip.newchip { color: var(--accent); }
   .stage .tease { position: absolute; z-index: 4; left: 0; right: 0; top: 10px; margin: 0 auto; width: min(76%, 420px);
     display: grid; gap: 2px; padding: 8px 12px; border-radius: 12px; text-align: left; background: rgba(0,0,0,.74);
@@ -112,7 +118,7 @@
   .recap-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 6px 0; }
   .recap-stats div, .wk-grid div { display: grid; gap: 2px; padding: 10px; border-radius: 12px; background: rgba(255,255,255,.07); }
   .recap-stats b, .wk-grid b { display: flex; align-items: center; gap: 3px; font-size: 22px; }
-  .recap-stats b svg, .wk-grid b svg { width: 18px; height: 18px; fill: #ffb74a; }
+  .recap-stats b svg, .wk-grid b svg { width: 18px; height: 18px; fill: var(--accent); }
   .recap-stats span, .wk-grid span { font-size: 12px; color: var(--muted); }
   .onboard { max-height: 92vh; overflow-y: auto; }
   .ob-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px 0 14px; }
@@ -122,11 +128,11 @@
   .ob[aria-pressed="true"] { border-color: var(--accent); background: rgba(255,255,255,.12); }
   .ob-go:disabled { opacity: .45; }
   .streak-big { display: flex; align-items: baseline; gap: 8px; margin: 8px 0 14px; }
-  .streak-big svg { width: 34px; height: 34px; fill: #ffb74a; align-self: center; }
+  .streak-big svg { width: 34px; height: 34px; fill: var(--accent); align-self: center; }
   .streak-big b { font-size: 56px; line-height: 1; } .streak-big span { color: var(--muted); font-size: 18px; }
   .streak-days { display: grid; grid-template-columns: repeat(14, 1fr); gap: 4px; margin-bottom: 14px; }
   .streak-days i { aspect-ratio: 1; border-radius: 6px; background: rgba(255,255,255,.08); display: grid; place-items: end center; font-style: normal; }
-  .streak-days i.on { background: #ffb74a; } .streak-days i.today { outline: 1.5px solid var(--text); }
+  .streak-days i.on { background: var(--accent); } .streak-days i.today { outline: 1.5px solid var(--text); }
   .streak-days span { font-size: 9px; color: rgba(255,255,255,.5); transform: translateY(14px); }
   .streak-days i.on span { color: rgba(255,255,255,.5); }
   .wk-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 6px 0 8px; }
@@ -146,7 +152,7 @@
   .reads a { flex: none; max-width: 78vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 5px 10px;
     border-radius: 8px; background: rgba(255,255,255,.08); color: rgba(255,255,255,.85); text-decoration: none; }
   .reads a b { margin-right: 6px; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
-  .reads a.hn b { color: #ff9a52; }
+  .reads a.hn b { color: #ff7043; }
   .stage .fastpill { position: absolute; z-index: 3; left: 50%; top: 10px; transform: translateX(-50%); padding: 6px 12px; border-radius: 999px;
     background: rgba(0,0,0,.7); font-size: 13px; font-weight: 700; opacity: 0; pointer-events: none; transition: opacity .15s; }
   .stage.fast .fastpill { opacity: 1; }
@@ -476,6 +482,10 @@
 <script>
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+// Anonymous counts: set COUNTER to a GoatCounter site (https://www.goatcounter.com, free, no cookies), e.g.
+// "https://slopless.goatcounter.com/count". Empty = nothing is ever sent. Only event names are counted (which
+// features get used), never clips, answers or anything about you. Do Not Track and the in-app switch turn it off.
+const COUNTER = "";
 const store = {
   get(k, d) { try { const v = localStorage.getItem("ss:" + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
   set(k, v) { try { localStorage.setItem("ss:" + k, JSON.stringify(v)); } catch {} },
@@ -526,6 +536,7 @@ async function load() {
   if (!(shared && playFirst({ id: shared, vid: shared.slice(0, 11), start: +shared.slice(12) }))) renderFeed();
   if (shared) window.history.replaceState(null, "", location.pathname);
   updateRecallPill(); updateWeekPill(); checkMastery();
+  if (store.get("visitDay", "") !== dayKey()) { store.set("visitDay", dayKey()); track("visit-day"); }
   const firstRun = !store.get("onboarded", false) && !history.length && !saved.length;
   if (firstRun && !shared) { if (!showOnboard()) setTimeout(showTips, 900); }
   else if (!store.get("tipsSeen", false) && !shared) setTimeout(showTips, 900);
@@ -557,6 +568,13 @@ function weekStats() {
   const n = history.filter((h) => h.kind === "watched" && h.at >= since).length;
   return { n, min: Math.round(secs / 60) };
 }
+const countsOn = () => !!COUNTER && navigator.doNotTrack !== "1" && store.get("counts", true);
+function track(name) {
+  if (!countsOn()) return;
+  try { fetch(`${COUNTER}?p=${encodeURIComponent("/e/" + name)}&t=${encodeURIComponent(name)}&e=true&rnd=${Math.random().toString(36).slice(2)}`,
+              { mode: "no-cors", keepalive: true, credentials: "omit" }); } catch {}
+}
+
 // ---------- Learning streak: a day counts when you answer one Recall or Quick check question (right or wrong),
 // not when you watch. One missed day a week is forgiven. Local dates.
 const dayKey = (t = Date.now()) => { const d = new Date(t); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
@@ -579,7 +597,7 @@ function streak() {
 function logAnswer(c, ok) {
   answers = [{ id: c.id, ok, at: Date.now() }, ...answers].slice(0, 800); store.set("answers", answers);
   const first = !learnDays.includes(dayKey());
-  if (first) { learnDays = [...learnDays, dayKey()].slice(-800); store.set("learnDays", learnDays); }
+  if (first) { learnDays = [...learnDays, dayKey()].slice(-800); store.set("learnDays", learnDays); track("streak-day"); }
   const news = checkMastery();
   renderChips();
   if (news.length) return `Mastered: ${news.join(", ")} ✓`;
@@ -876,11 +894,13 @@ const mainEndCard = () => `
     <div class="empty card"><h2>You're caught up</h2><p>${clips.filter(isSeen).length} clips watched. New clips land when the pipeline runs.
       Removed videos and your watch history are under <b>History</b>.</p>
       <button class="btn ghost" id="reset">Watch them again</button>
+      <button class="btn ghost" id="suggest">Suggest a topic</button>
       <p style="font-size:12px">HN picks via <a href="https://hackertube.org">HackerTube</a> (ODC-By)</p></div>`;
 function wireTail() {
   const rs = $("#reset"); if (rs) rs.onclick = () => { seen.clear(); store.set("seen", []); skips = {}; store.set("skips", {}); renderChips(); renderFeed(); };
   const bf = $("#back-feed"); if (bf) bf.onclick = () => { renderFeed(); renderChips(); };
   const er = $("#end-recall"); if (er) er.onclick = openRecall;
+  const sg = $("#suggest"); if (sg) sg.onclick = openSuggest;
   document.querySelectorAll(".card[data-i]").forEach((el) => { io.observe(el); ioNear.observe(el); });
 }
 
@@ -1201,6 +1221,7 @@ function quickCheck(i, done) {
   if (!c?.quiz || !card || recall[c.id] || card.querySelector(".qc")) return false;
   qcCount++; store.set("qcCount", qcCount);
   if (qcCount % QC_EVERY) return false;
+  track("quick-check");
   player?.pauseVideo?.();
   card.insertAdjacentHTML("beforeend", `<div class="qc" role="dialog" aria-label="Quick check">
     <p class="qc-k">${ICON.brain}Quick check</p>
@@ -1254,7 +1275,7 @@ function deeperTarget(i) {
   if (feedMode !== "talk" && talk.length >= 2) return { label: "The whole talk", clip: talk.find((x) => x.start > c.start) || talk[0], go: () => moreAction("talk", cardAt(i)) };
   return null;
 }
-function goDeeper(i) { const t = deeperTarget(i); if (t) { buzz(); t.go(); } else toast("Nothing deeper on this one yet"); }
+function goDeeper(i) { const t = deeperTarget(i); if (t) { buzz(); track("deeper"); t.go(); } else toast("Nothing deeper on this one yet"); }
 
 // ---------- swipe left on a card: remove that video (all its clips) from the feed, with Undo
 let drag = null;
@@ -1295,7 +1316,7 @@ $("#feed").addEventListener("touchend", () => {
     d.card.classList.add("springback"); d.card.style.transform = ""; d.card.style.opacity = "";
     hint.style.transition = "opacity .25s, transform .18s, color .18s"; hint.style.opacity = "0"; hint.classList.remove("armed");
     setTimeout(() => { d.card.classList.remove("springback"); hint.style.transition = ""; }, 400);
-    if (d.dir > 0 && d.dx > innerWidth * 0.28) { buzz(); d.target.go(); }
+    if (d.dir > 0 && d.dx > innerWidth * 0.28) { buzz(); track("deeper"); d.target.go(); }
   }
 });
 
@@ -1391,7 +1412,7 @@ function renderHistory() {
           removed: "Swipe a clip left to remove its video. It shows up here so you can bring it back.",
           flagged: "" }[historyTab]}</p>`}
     ${historyTab === "watched" && list.length ? `<button class="btn ghost h-clear">Clear watch history</button>` : ""}
-    <div class="h-foot"><button class="h-link h-transfer">Move to another device</button><button class="h-link h-tips">Show tips</button><button class="h-link h-cc">Captions check</button><button class="h-link h-taste">Reset what the feed learned</button></div>`;
+    <div class="h-foot"><button class="h-link h-transfer">Move to another device</button><button class="h-link h-tips">Show tips</button><button class="h-link h-cc">Captions check</button><button class="h-link h-taste">Reset what the feed learned</button>${COUNTER ? `<button class="h-link h-counts">Anonymous usage counts: ${countsOn() ? "on" : "off"}</button>` : ""}</div>`;
   if (historyTab === "saved" && list.length)
     $("#history .h-tabs").insertAdjacentHTML("afterend", `<div class="h-actions"><button class="btn play-saved">${ICON.play}Play saved · ${list.length}</button>
       <button class="btn ghost export-saved">Copy as notes</button></div>`);
@@ -1407,6 +1428,7 @@ $("#history").addEventListener("click", (e) => {
   if (tab) { historyTab = tab.dataset.tab; renderHistory(); return; }
   if (e.target.closest(".h-transfer")) { openTransfer(); return; }
   if (e.target.closest(".h-taste")) { resetTaste(); return; }
+  if (e.target.closest(".h-counts")) { store.set("counts", !store.get("counts", true)); renderHistory(); return; }
   if (e.target.closest(".h-week")) { closeHistory(false); openWeek(); return; }
   if (e.target.closest(".h-tips")) { closeHistory(false); showTips(); renderChips(); return; }
   if (e.target.closest(".h-cc")) { closeHistory(false); showCaptionReport(); renderChips(); return; }
@@ -1460,7 +1482,7 @@ function setSaveButtons(c) {
     b.setAttribute("aria-pressed", on); b.innerHTML = `${on ? ICON.bookmarkOn : ICON.bookmark}<span>${on ? "Saved" : "Save"}</span>`;
   });
 }
-function save(c) { if (isSaved(c)) return; saved = [snapshot(c), ...saved]; store.set("saved", saved); setSaveButtons(c); }
+function save(c) { if (isSaved(c)) return; track("save"); saved = [snapshot(c), ...saved]; store.set("saved", saved); setSaveButtons(c); }
 function unsave(id) {
   const c = saved.find((s) => s.id === id); saved = saved.filter((s) => s.id !== id); store.set("saved", saved);
   if (c) setSaveButtons(c);
@@ -1471,9 +1493,42 @@ function toggleSave(c) {
 }
 
 // ---------- Share: a link that opens the feed on this exact clip
+async function clipImage(c) {
+  const W = 1080, H = 1350, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+  const g = cv.getContext("2d"), accent = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim();
+  const font = (w, px) => `${w} ${px}px system-ui, -apple-system, "Segoe UI", sans-serif`;
+  g.fillStyle = "#0b0b0c"; g.fillRect(0, 0, W, H);
+  const img = await new Promise((ok) => { const i = new Image(); i.crossOrigin = "anonymous"; i.onload = () => ok(i); i.onerror = () => ok(null);
+    i.src = `https://i.ytimg.com/vi/${c.vid}/hqdefault.jpg`; setTimeout(() => ok(null), 4000); });
+  let y = 90;
+  if (img) { const h = W * 9 / 16, sh = img.height * 0.75, sy = img.height * 0.125;   // hqdefault is 4:3 letterboxed
+    g.drawImage(img, 0, sy, img.width, sh, 0, 0, W, h); const gr = g.createLinearGradient(0, h - 220, 0, h);
+    gr.addColorStop(0, "rgba(11,11,12,0)"); gr.addColorStop(1, "#0b0b0c"); g.fillStyle = gr; g.fillRect(0, h - 220, W, 220); y = h + 40; }
+  const wrap = (text, px, w, max, lh, color) => {
+    g.font = font(w, px); g.fillStyle = color; let line = "", n = 0;
+    for (const wd of String(text).split(/\s+/)) {
+      if (line && g.measureText(line + wd).width > W - 160) { if (++n === max) { g.fillText(line.trim() + "…", 80, y); y += lh; return; } g.fillText(line, 80, y); y += lh; line = ""; }
+      line += wd + " ";
+    }
+    if (line) { g.fillText(line, 80, y); y += lh; }
+  };
+  g.fillStyle = accent; g.font = font(800, 30); g.fillText((topicName()[c.topic] || "").toUpperCase() + (c.level ? ` · ${LEVEL_NAME[c.level].toUpperCase()}` : ""), 80, y); y += 70;
+  wrap(c.hook, img ? 62 : 76, 800, 4, img ? 72 : 88, "#f4f4f2"); y += 10;
+  wrap(c.channel, 34, 600, 1, 60, "#9a9a96");
+  const point = c.points?.[0] || c.context || c.why;
+  if (point && y < H - 260) { y += 10; wrap(point, 36, 500, Math.max(1, Math.floor((H - 200 - y) / 50)), 50, "rgba(244,244,242,.8)"); }
+  g.fillStyle = accent; g.font = font(800, 34); g.fillText("SLOPLESS", 80, H - 80);
+  g.fillStyle = "#9a9a96"; g.font = font(600, 30); g.fillText(`${fmtTime(c.end - c.start)} clip · the best part of a long video`, 300, H - 80);
+  return new Promise((ok) => cv.toBlob(ok, "image/png"));
+}
 async function shareClip(c) {
   const url = `${location.origin}${location.pathname}?clip=${encodeURIComponent(c.id)}`;
+  track("share-clip");
   try {
+    if (navigator.share && navigator.canShare && matchMedia("(pointer: coarse)").matches) {
+      const blob = await clipImage(c).catch(() => null), file = blob && new File([blob], "slopless-clip.png", { type: "image/png" });
+      if (file && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], text: `${c.hook} (${c.channel}) ${url}` }); return; }
+    }
     if (navigator.share) { await navigator.share({ title: c.hook, text: `${c.hook} (${c.channel})`, url }); return; }
     await navigator.clipboard.writeText(url); toast("Link copied");
   } catch (e) {
@@ -1565,6 +1620,7 @@ function refreshToday() {   // after a clip is seen: update the chip and the ban
   if (!historyOpen && !searchOpen) renderChips();
   if (feedMode === "today") {
     const left = fiveLeft(), s = $("#mode span");
+    if (!left && store.get("fiveDoneDay", "") !== dayKey()) { store.set("fiveDoneDay", dayKey()); track("five-done"); }
     if (s) s.textContent = left ? `Today's five · ${left} left` : `Today's five ✓`;
     const end = $(".today-end"); if (end) { end.innerHTML = todayRecapHTML(); wireTail(); }
   }
@@ -1598,7 +1654,7 @@ function showOnboard() {
   return true;
 }
 function finishOnboard(ids) {
-  store.set("onboarded", true);
+  store.set("onboarded", true); track(ids.length ? "onboard-picked" : "onboard-skipped");
   if (ids.length) { const at = Date.now(); picks = ids.map((id) => ({ id, at })); store.set("picks", picks); }
   $("#tips").hidden = true;
   renderFeed(); renderChips();
@@ -1647,8 +1703,9 @@ function openWeek() {
     ${r.clips ? `<button class="btn wk-share">${ICON.share}Share your week</button>` : ""}`);
 }
 async function shareWeek() {
+  track("share-week");
   const r = weekRecap(), W = 1080, H = 1350, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
-  const g = cv.getContext("2d"), accent = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#e4ff5c";
+  const g = cv.getContext("2d"), accent = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#ffb547";
   const font = (w, px) => `${w} ${px}px system-ui, -apple-system, "Segoe UI", sans-serif`;
   g.fillStyle = "#0b0b0d"; g.fillRect(0, 0, W, H);
   g.fillStyle = accent; g.font = font(800, 40); g.fillText("SLOPLESS · MY WEEK", 80, 130);
@@ -1679,6 +1736,24 @@ function updateWeekPill() {   // once a week, when there's a week worth looking 
 }
 
 // ---------- New clips since your last visit
+// ---------- Suggest a topic: opens a pre-filled GitHub issue; the weekly run lists open requests for the owner.
+function openSuggest() {
+  openSheet("suggest", "Suggest a topic", `
+    <p class="stats">What do you want to learn here? The best ones become topics, with clips picked the same way.</p>
+    <label class="sg-l">Topic<input id="sg-topic" maxlength="80" placeholder="e.g. Robotics, Negotiation, Climate tech"></label>
+    <label class="sg-l">What it should cover <span>(optional)</span><textarea id="sg-covers" rows="3" maxlength="600" placeholder="The questions you'd want answered"></textarea></label>
+    <label class="sg-l">Channels or talks you trust <span>(optional)</span><textarea id="sg-trust" rows="2" maxlength="400" placeholder="Names or links"></textarea></label>
+    <button class="btn sg-send">Send suggestion</button>
+    <p class="h-empty">It opens a GitHub issue with your suggestion filled in (a free GitHub account is needed to post it).</p>`);
+}
+function sendSuggest() {
+  const t = $("#sg-topic").value.trim(); if (!t) { $("#sg-topic").focus(); toast("Name the topic first"); return; }
+  const body = `**Topic:** ${t}\n\n**Should cover:** ${$("#sg-covers").value.trim() || "–"}\n\n**Channels or talks to trust:** ${$("#sg-trust").value.trim() || "–"}\n\n_Sent from the feed's Suggest a topic._`;
+  track("suggest-topic");
+  open(`https://github.com/shraw111/slopless/issues/new?title=${encodeURIComponent(`Topic request: ${t}`)}&body=${encodeURIComponent(body)}`, "_blank", "noopener");
+  closeSheet();
+}
+
 function openNew() {
   if (historyOpen) closeHistory(false);
   if (searchOpen) closeSearch(false);
@@ -2090,7 +2165,7 @@ function mapHTML() {
       ${fresh[0] ? `<p class="m-label">Start here next</p>${row(fresh[0], "start")}` : ""}
       ${done.length ? `<p class="m-label">Yours so far</p>${done.map((r) => row(r)).join("")}` : ""}
       ${fresh.length > 1 ? `<p class="m-label">Not explored yet</p>${fresh.slice(1).map((r) => row(r)).join("")}` : ""}`;
-  }).join("");
+  }).join("") + `<button class="btn ghost sg-open">Suggest a topic</button>`;
 }
 
 function subjectsHTML() {
@@ -2282,6 +2357,8 @@ $("#week-pill").addEventListener("click", openWeek);
 $("#sheet").addEventListener("click", (e) => {
   if (e.target.closest(".sheet-x") || e.target.closest(".sheet-close")) { closeSheet(); return; }
   if (e.target.closest(".st-recall")) { openRecall(); return; }
+  if (e.target.closest(".sg-send")) { sendSuggest(); return; }
+  if (e.target.closest(".sg-open")) { openSuggest(); return; }
   if (e.target.closest(".st-week")) { openWeek(); return; }
   if (e.target.closest(".wk-share")) { shareWeek(); return; }
   if (e.target.closest(".tx-copy")) { txCopy(); return; }

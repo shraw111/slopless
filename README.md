@@ -58,6 +58,17 @@ Claude will show you the search queries it wrote before spending API quota, then
 - **Read and Discuss:** the paper, code or docs a clip draws on (picked by Haiku from the video description) and, for
   clips Hacker News recommends, one real HN comment about the video (via HackerTube).
 
+- **Share a clip:** on phones, Share sends an image card of the clip (thumbnail, hook, channel, key point) with the link.
+- **Suggest a topic:** Browse → Map or the end of the feed opens a pre-filled GitHub issue; the weekly run lists them.
+
+## Anonymous usage counts (off until you turn them on)
+
+The feed sends nothing anywhere by default. To see which features get used, create a free site on
+[GoatCounter](https://www.goatcounter.com) (no cookies, no personal data) and set `COUNTER` near the top of the
+script in `index.html` to `https://<your-code>.goatcounter.com/count`. It then counts only event names (a visit day,
+Today's five finished, a quick check shown, a streak day, a save, a share, a go-deeper swipe, a topic suggestion),
+never which clips or answers. Browsers with Do Not Track are skipped, and History has an on/off switch.
+
 ## Get real transcripts (run on your own computer)
 
 YouTube blocks transcript requests from cloud servers, so the cloud run picks clips from chapters and the

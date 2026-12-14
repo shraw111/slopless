@@ -95,5 +95,8 @@ stopping for approval. Topics in `phase: preview` (new topics) are skipped: thos
    10 or more clips were added or any were re-cut; otherwise leave them.
 6. `python pipeline.py select`, commit `clips.json` and `topics.json` here and `data/` in `../slopless-data`
    with a message like "Weekly refresh: +N clips", and push both to `main`.
+6b. Topic requests: list open issues on `shraw111/slopless` titled "Topic request: …" (sent from the feed's Suggest a
+   topic). Don't add topics on your own: list them in the report (topic, what it should cover, trusted channels,
+   👍 count) so the user can pick; a new topic then goes through "Run the pipeline for new topics".
 7. End with a short report: new videos found, clips added per topic, API units used, sub-agent models.
    If nothing new qualified, say so and change nothing.
