@@ -53,6 +53,9 @@ sub-agent actually ran on (check the `model` field the agents wrote and the sess
    because its stance mixes claims, reword that side to the one claim every clip supports and re-check, as
    was done for "next-word prediction"; never skip the check. Then `debates-apply` → `debates.json`.
    Paths and debates refer to clip ids (`<video>-<start>`), so rerun them after clips are re-cut.
+   Read + Discuss (the links under a clip): `reads-prep`, Haiku sub-agents with `prompts/reads.md` (a few batch files
+   each), `reads-apply` (it keeps only links copied exactly from the description). `hn-links` (no agent) adds one real
+   HN comment per HackerTube video from the export's `mentions.jsonl`. Then `select`.
 8. `python pipeline.py select`, commit `clips.json` and `topics.json` here and push to `main`; commit
    `data/` in `../slopless-data` and push it there (GitHub Pages deploys from `main`).
 9. Summarize: clips per topic, thresholds used (from topics.yaml), API units (`data/usage.json`) and
@@ -75,7 +78,8 @@ stopping for approval. Topics in `phase: preview` (new topics) are skipped: thos
 2. `python pipeline.py find --refresh` for each topic in `phase: full` (`--topic <id>`). The YouTube key is a
    network secret on the environment (header X-Goog-Api-Key); never ask for it in chat, never commit it.
 3. Steps 3–5 and 7 above for the new videos only (no `--rescore`): label (Haiku), transcripts + heatmap,
-   score (Sonnet; ~5 files per agent, larger transcripts fewer), subjects (Haiku), summaries (Haiku).
+   score (Sonnet; ~5 files per agent, larger transcripts fewer), subjects (Haiku), summaries (Haiku),
+   reads (Haiku, `reads-prep`/`reads-apply`) and `hn-links`.
    Transcripts are usually blocked from cloud servers; new clips then use chapters (bar 6) until the user
    runs `python pipeline.py transcripts --retry` on their own computer.
 4. Bad cuts: list open GitHub issues on `shraw111/slopless` titled "Bad cuts" (sent from the feed's
@@ -91,5 +95,8 @@ stopping for approval. Topics in `phase: preview` (new topics) are skipped: thos
    10 or more clips were added or any were re-cut; otherwise leave them.
 6. `python pipeline.py select`, commit `clips.json` and `topics.json` here and `data/` in `../slopless-data`
    with a message like "Weekly refresh: +N clips", and push both to `main`.
+6b. Topic requests: list open issues on `shraw111/slopless` titled "Topic request: …" (sent from the feed's Suggest a
+   topic). Don't add topics on your own: list them in the report (topic, what it should cover, trusted channels,
+   👍 count) so the user can pick; a new topic then goes through "Run the pipeline for new topics".
 7. End with a short report: new videos found, clips added per topic, API units used, sub-agent models.
    If nothing new qualified, say so and change nothing.

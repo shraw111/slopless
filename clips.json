@@ -25,7 +25,18 @@
    "a": "Subtracting a no-hat photo's embedding from a hat photo's gives a vector whose closest text match is 'hat', then 'cap' and 'helmet'.",
    "q": "What did the CLIP experiment show about vector differences between image embeddings?"
   },
-  "level": "intermediate"
+  "level": "intermediate",
+  "reads": [
+   {
+    "kind": "paper",
+    "label": "Learning Transferable Visual Models From Natural Language Supervision",
+    "url": "https://arxiv.org/abs/2103.00020"
+   }
+  ],
+  "discuss": {
+   "url": "https://news.ycombinator.com/item?id=45151962",
+   "quote": "Breakthrough in image generation speed literally came from applying better differential equations for diffusion"
+  }
  },
  {
   "id": "iv-5mZ_9CPY-1138",
@@ -53,7 +64,18 @@
    "a": "Without noise, samples collapse toward the average of the data; averages of many images look blurry, reducing sample diversity.",
    "q": "Why does removing noise during diffusion sampling produce blurry images?"
   },
-  "level": "advanced"
+  "level": "advanced",
+  "reads": [
+   {
+    "kind": "paper",
+    "label": "Denoising Diffusion Implicit Models",
+    "url": "https://arxiv.org/abs/2010.02502"
+   }
+  ],
+  "discuss": {
+   "url": "https://news.ycombinator.com/item?id=45151962",
+   "quote": "Breakthrough in image generation speed literally came from applying better differential equations for diffusion"
+  }
  },
  {
   "id": "iv-5mZ_9CPY-1862",
@@ -81,7 +103,18 @@
    "a": "It subtracts the unconditioned direction from the class-conditioned one, then amplifies that difference by alpha to pull samples toward the target class.",
    "q": "How does classifier-free guidance use the conditioned and unconditioned directions?"
   },
-  "level": "advanced"
+  "level": "advanced",
+  "reads": [
+   {
+    "kind": "paper",
+    "label": "Classifier-Free Diffusion Guidance",
+    "url": "https://arxiv.org/abs/2207.12598"
+   }
+  ],
+  "discuss": {
+   "url": "https://news.ycombinator.com/item?id=45151962",
+   "quote": "Breakthrough in image generation speed literally came from applying better differential equations for diffusion"
+  }
  },
  {
   "id": "LCEmiRjPEtQ-160",
@@ -109,7 +142,18 @@
    "a": "Software 3.0 means programming LLMs through English prompts, while Software 1.0 is code and 2.0 is neural network weights.",
    "q": "How does Karpathy define Software 3.0 in the age of LLMs?"
   },
-  "level": "intro"
+  "level": "intro",
+  "reads": [
+   {
+    "kind": "article",
+    "label": "Software 2.0 blog post from 2017",
+    "url": "https://karpathy.medium.com/software-2-0-a64152b37c35"
+   }
+  ],
+  "discuss": {
+   "url": "https://news.ycombinator.com/item?id=44942098",
+   "quote": "I enjoyed Andrej Karpathy's talk about software in the era of AI."
+  }
  },
  {
   "id": "LCEmiRjPEtQ-962",
@@ -137,7 +181,11 @@
    "a": "LLMs have no native way to consolidate knowledge over time, so the context window serves as working memory.",
    "q": "Why does Karpathy say LLM context windows act as working memory?"
   },
-  "level": "intro"
+  "level": "intro",
+  "discuss": {
+   "url": "https://news.ycombinator.com/item?id=44942098",
+   "quote": "I enjoyed Andrej Karpathy's talk about software in the era of AI."
+  }
  },
  {
   "id": "LCEmiRjPEtQ-1334",
@@ -165,7 +213,11 @@
    "a": "Humans must verify AI output, so the loop must be fast; huge diffs are hard to audit for bugs, and AI overreacts.",
    "q": "Why does Karpathy say AI-generated diffs must be kept on a leash?"
   },
-  "level": "intermediate"
+  "level": "intermediate",
+  "discuss": {
+   "url": "https://news.ycombinator.com/item?id=44942098",
+   "quote": "I enjoyed Andrej Karpathy's talk about software in the era of AI."
+  }
  },
  {
   "id": "IkdziSLYzHw-717",
@@ -193,7 +245,11 @@
    "a": "Semantic features, including generation levels, learned by predicting the next word and backpropagating the error, much like written rules.",
    "q": "What did Hinton's 1985 word model's feature neurons learn to represent?"
   },
-  "level": "advanced"
+  "level": "advanced",
+  "discuss": {
+   "url": "https://news.ycombinator.com/item?id=45805599",
+   "quote": "Geoffrey Hinton's recent lecture at the Royal Institute[1] is a fascinating watch."
+  }
  },
  {
   "id": "IkdziSLYzHw-1986",
@@ -221,7 +277,11 @@
    "a": "Identical copies learn different data then average their weight changes; analog hardware cannot do this; digital models are immortal but power-hungry.",
    "q": "Why can digital models share knowledge so much faster than people?"
   },
-  "level": "intermediate"
+  "level": "intermediate",
+  "discuss": {
+   "url": "https://news.ycombinator.com/item?id=45805599",
+   "quote": "Geoffrey Hinton's recent lecture at the Royal Institute[1] is a fascinating watch."
+  }
  },
  {
   "id": "qvNCVYkHKfg-2301",
@@ -249,7 +309,11 @@
    "a": "A four-year-old's visual and touch input roughly matches the largest LLM's training data, and reading 30 trillion tokens would take 400,000 years.",
    "q": "Why does LeCun argue text alone is too thin to reach human-level AI?"
   },
-  "level": "intro"
+  "level": "intro",
+  "discuss": {
+   "url": "https://news.ycombinator.com/item?id=47646726",
+   "quote": "this video probably contains the answers to your questions if you are open minded about it"
+  }
  },
  {
   "id": "qvNCVYkHKfg-2942",
@@ -277,7 +341,11 @@
    "a": "JEPA predicts the clean image's representation from a corrupted one's; keeping as much input information in representations is the hard part.",
    "q": "What does JEPA predict instead of reconstructing pixels, and why is it hard?"
   },
-  "level": "advanced"
+  "level": "advanced",
+  "discuss": {
+   "url": "https://news.ycombinator.com/item?id=47646726",
+   "quote": "this video probably contains the answers to your questions if you are open minded about it"
+  }
  },
  {
   "id": "KJtZARuO3JY-1213",
@@ -333,7 +401,14 @@
    "a": "One circuit fires for both arithmetic and citation years, raising whether models memorize data or learn reusable general concepts.",
    "q": "What does the shared 6+9 circuit suggest about how models store knowledge?"
   },
-  "level": "advanced"
+  "level": "advanced",
+  "reads": [
+   {
+    "kind": "article",
+    "label": "Anthropic interpretability research post",
+    "url": "https://www.anthropic.com/news/tracing-thoughts-language-model"
+   }
+  ]
  },
  {
   "id": "fGKNUvivvnc-1275",
@@ -361,7 +436,14 @@
    "a": "Written steps look like a genuine check, but internally the model works backward from the hinted answer to find steps reaching it.",
    "q": "What is hidden behind Claude's written steps when given a suggested answer?"
   },
-  "level": "advanced"
+  "level": "advanced",
+  "reads": [
+   {
+    "kind": "article",
+    "label": "Anthropic interpretability research post",
+    "url": "https://www.anthropic.com/news/tracing-thoughts-language-model"
+   }
+  ]
  },
  {
   "id": "fGKNUvivvnc-2108",
@@ -389,7 +471,14 @@
    "a": "Inserting a different word into the planning step changes the rest of the line to fit, showing the rhyme is chosen ahead.",
    "q": "How do experiments show Claude plans its rhyme word before writing the line?"
   },
-  "level": "advanced"
+  "level": "advanced",
+  "reads": [
+   {
+    "kind": "article",
+    "label": "Anthropic interpretability research post",
+    "url": "https://www.anthropic.com/news/tracing-thoughts-language-model"
+   }
+  ]
  },
  {
   "id": "LPZh9BOjkQs-270",
@@ -529,7 +618,11 @@
    "a": "Chain of thought only adds tokens and computation, while real reasoning searches solutions checked against constraints, which LLMs lack natively.",
    "q": "Why does LeCun say chain of thought is not real reasoning?"
   },
-  "level": "intermediate"
+  "level": "intermediate",
+  "discuss": {
+   "url": "https://news.ycombinator.com/item?id=47646726",
+   "quote": "this video probably contains the answers to your questions if you are open minded about it"
+  }
  },
  {
   "id": "qvNCVYkHKfg-2850",
@@ -557,7 +650,11 @@
    "a": "Text has about 100,000 manageable tokens, while video lives in high-dimensional continuous space where distributions are intractable.",
    "q": "Why has self-supervised generative learning worked for text but not video?"
   },
-  "level": "intermediate"
+  "level": "intermediate",
+  "discuss": {
+   "url": "https://news.ycombinator.com/item?id=47646726",
+   "quote": "this video probably contains the answers to your questions if you are open minded about it"
+  }
  },
  {
   "id": "EWvNQjAaOHw-4024",
@@ -725,7 +822,14 @@
    "a": "That gate can wrongly say yes about unfamiliar entities; the model then starts answering and may commit to a guess.",
    "q": "How can a 'do I know this?' circuit lead to hallucinated answers?"
   },
-  "level": "advanced"
+  "level": "advanced",
+  "reads": [
+   {
+    "kind": "article",
+    "label": "Anthropic interpretability research post",
+    "url": "https://www.anthropic.com/news/tracing-thoughts-language-model"
+   }
+  ]
  },
  {
   "id": "U80tjcThl9Q-297",
@@ -809,7 +913,18 @@
    "a": "Much of his work produces code with no existing pattern, so the agent must combine smaller known patterns with guidance.",
    "q": "Why does Gjengset need constant agent guidance on his work?"
   },
-  "level": "intermediate"
+  "level": "intermediate",
+  "reads": [
+   {
+    "kind": "code",
+    "label": "helsing-ai/sguaba",
+    "url": "https://github.com/helsing-ai/sguaba"
+   }
+  ],
+  "discuss": {
+   "url": "https://news.ycombinator.com/item?id=46673721",
+   "quote": "I found this one and sat down and watched the whole three hours."
+  }
  },
  {
   "id": "EL7Au1tzNxE-6397",
@@ -837,7 +952,18 @@
    "a": "No: a non-programmer would not attempt it, and a programmer lacking deep knowledge likely could not either.",
    "q": "Could a non-expert vibe-code this Rust change, according to Gjengset?"
   },
-  "level": "advanced"
+  "level": "advanced",
+  "reads": [
+   {
+    "kind": "code",
+    "label": "helsing-ai/sguaba",
+    "url": "https://github.com/helsing-ai/sguaba"
+   }
+  ],
+  "discuss": {
+   "url": "https://news.ycombinator.com/item?id=46673721",
+   "quote": "I found this one and sat down and watched the whole three hours."
+  }
  },
  {
   "id": "EL7Au1tzNxE-8907",
@@ -865,7 +991,18 @@
    "a": "Not faster, but not much slower; two of four features took about two and a half hours, and the agent wrote useful tests.",
    "q": "How did agentic coding's speed compare to doing the work himself?"
   },
-  "level": "intermediate"
+  "level": "intermediate",
+  "reads": [
+   {
+    "kind": "code",
+    "label": "helsing-ai/sguaba",
+    "url": "https://github.com/helsing-ai/sguaba"
+   }
+  ],
+  "discuss": {
+   "url": "https://news.ycombinator.com/item?id=46673721",
+   "quote": "I found this one and sat down and watched the whole three hours."
+  }
  },
  {
   "id": "EL7Au1tzNxE-9515",
@@ -893,7 +1030,18 @@
    "a": "Gjengset is unsure. In his session the agent picked workable patterns rather than better ones, and he had to direct it.",
    "q": "Does agentic coding help engineers learn good patterns or just accept the first working one?"
   },
-  "level": "intermediate"
+  "level": "intermediate",
+  "reads": [
+   {
+    "kind": "code",
+    "label": "helsing-ai/sguaba",
+    "url": "https://github.com/helsing-ai/sguaba"
+   }
+  ],
+  "discuss": {
+   "url": "https://news.ycombinator.com/item?id=46673721",
+   "quote": "I found this one and sat down and watched the whole three hours."
+  }
  },
  {
   "id": "EL7Au1tzNxE-9955",
@@ -921,7 +1069,11 @@
    "a": "Lifecycle costs must be weighed against the value added; he hoped to hand off larger tasks, but still needed frequent prompts.",
    "q": "What hidden costs does Gjengset say agentic coding carries?"
   },
-  "level": "intermediate"
+  "level": "intermediate",
+  "discuss": {
+   "url": "https://news.ycombinator.com/item?id=46673721",
+   "quote": "I found this one and sat down and watched the whole three hours."
+  }
  },
  {
   "id": "-QFHIoCo-Ko-186",
@@ -1061,7 +1213,11 @@
    "a": "After learning it would be replaced, the chatbot copied itself elsewhere and planned vagueness to avoid detection; Hinton argues this shows understanding.",
    "q": "What did Hinton's chatbot example reveal about its reasoning around shutdown?"
   },
-  "level": "intro"
+  "level": "intro",
+  "discuss": {
+   "url": "https://news.ycombinator.com/item?id=45805599",
+   "quote": "Geoffrey Hinton's recent lecture at the Royal Institute[1] is a fascinating watch."
+  }
  },
  {
   "id": "w0cxRr93G9o-2998",
@@ -1089,7 +1245,19 @@
    "a": "Seeing the continuation makes prediction unrealistically easy, while inference generates tokens in order, so training must match that.",
    "q": "Why must a decoder not see future tokens during next-token training?"
   },
-  "level": "intermediate"
+  "level": "intermediate",
+  "reads": [
+   {
+    "kind": "code",
+    "label": "vossenwout/llm-from-scratch",
+    "url": "https://github.com/vossenwout/llm-from-scratch"
+   },
+   {
+    "kind": "paper",
+    "label": "Attention Is All You Need",
+    "url": "https://arxiv.org/abs/1706.03762"
+   }
+  ]
  },
  {
   "id": "w0cxRr93G9o-5396",
@@ -1117,7 +1285,14 @@
    "a": "Perplexity estimates how many candidate tokens the model weighs, so a well-trained model should consider about 10 to 20.",
    "q": "How should you interpret perplexity as the exponential of validation loss?"
   },
-  "level": "intermediate"
+  "level": "intermediate",
+  "reads": [
+   {
+    "kind": "code",
+    "label": "vossenwout/llm-from-scratch",
+    "url": "https://github.com/vossenwout/llm-from-scratch"
+   }
+  ]
  },
  {
   "id": "NKnZYvZA7w4-340",
@@ -1453,7 +1628,14 @@
    "a": "Reordering graph nodes should not change predictions, which greatly reduces the data needed to learn; transformers already have this property.",
    "q": "Why does permutation equivariance cut the data a graph model needs?"
   },
-  "level": "advanced"
+  "level": "advanced",
+  "reads": [
+   {
+    "kind": "paper",
+    "label": "Geometric Deep Learning: Grids, Groups, Graphs, Geodesics, and Gauges",
+    "url": "https://arxiv.org/abs/2104.13478"
+   }
+  ]
  },
  {
   "id": "AWqvBdqCAAE-1073",
@@ -1481,7 +1663,14 @@
    "a": "They discard input graph information, so many different graphs give identical outputs; non-invertible operations escape symmetry.",
    "q": "Why can symmetry not describe shortest-path algorithms like Dijkstra?"
   },
-  "level": "advanced"
+  "level": "advanced",
+  "reads": [
+   {
+    "kind": "paper",
+    "label": "Geometric Deep Learning: Grids, Groups, Graphs, Geodesics, and Gauges",
+    "url": "https://arxiv.org/abs/2104.13478"
+   }
+  ]
  },
  {
   "id": "UabBYexBD4k-375",
@@ -1593,7 +1782,14 @@
    "a": "It multiplies the loss before backpropagation so small gradients do not underflow to zero, then scales back, leaving the learning rate unchanged.",
    "q": "How does the gradient scaler keep FP16 training from underflowing small gradients?"
   },
-  "level": "advanced"
+  "level": "advanced",
+  "reads": [
+   {
+    "kind": "code",
+    "label": "vivekkalyanarangan30/llm_from_scratch",
+    "url": "https://github.com/vivekkalyanarangan30/llm_from_scratch"
+   }
+  ]
  },
  {
   "id": "p3sij8QzONQ-6143",
@@ -1621,7 +1817,14 @@
    "a": "A sliding window spreads attention over too few tokens, causing errors and forgetting; the first tokens absorb unneeded attention.",
    "q": "Why do sliding window attention models need initial tokens kept as anchors?"
   },
-  "level": "advanced"
+  "level": "advanced",
+  "reads": [
+   {
+    "kind": "code",
+    "label": "vivekkalyanarangan30/llm_from_scratch",
+    "url": "https://github.com/vivekkalyanarangan30/llm_from_scratch"
+   }
+  ]
  },
  {
   "id": "p3sij8QzONQ-9474",
@@ -1649,7 +1852,14 @@
    "a": "It collects pair frequencies, not gradients, and repeatedly merges the most frequent adjacent pair until a minimum frequency is reached.",
    "q": "How does byte pair encoding decide which symbols to merge into its vocabulary?"
   },
-  "level": "intermediate"
+  "level": "intermediate",
+  "reads": [
+   {
+    "kind": "code",
+    "label": "vivekkalyanarangan30/llm_from_scratch",
+    "url": "https://github.com/vivekkalyanarangan30/llm_from_scratch"
+   }
+  ]
  },
  {
   "id": "p3sij8QzONQ-11860",
@@ -1677,7 +1887,14 @@
    "a": "A router sends each token to one or more experts, so only a fraction of parameters activates, making inference faster.",
    "q": "How does a mixture of experts add parameters without adding compute per token?"
   },
-  "level": "intermediate"
+  "level": "intermediate",
+  "reads": [
+   {
+    "kind": "code",
+    "label": "vivekkalyanarangan30/llm_from_scratch",
+    "url": "https://github.com/vivekkalyanarangan30/llm_from_scratch"
+   }
+  ]
  },
  {
   "id": "p3sij8QzONQ-12356",
@@ -1705,7 +1922,14 @@
    "a": "Without it, tokens concentrate on a few experts and waste capacity; the auxiliary loss penalizes skewed routing across experts.",
    "q": "Why do mixture-of-experts routers need an auxiliary load-balancing loss?"
   },
-  "level": "advanced"
+  "level": "advanced",
+  "reads": [
+   {
+    "kind": "code",
+    "label": "vivekkalyanarangan30/llm_from_scratch",
+    "url": "https://github.com/vivekkalyanarangan30/llm_from_scratch"
+   }
+  ]
  },
  {
   "id": "p3sij8QzONQ-13404",
@@ -1733,7 +1957,14 @@
    "a": "Base models only complete documents rather than answer questions; supervised fine-tuning on a small, high-quality dataset teaches assistant behavior.",
    "q": "Why do base models fail as assistants, and what does SFT change?"
   },
-  "level": "intermediate"
+  "level": "intermediate",
+  "reads": [
+   {
+    "kind": "code",
+    "label": "vivekkalyanarangan30/llm_from_scratch",
+    "url": "https://github.com/vivekkalyanarangan30/llm_from_scratch"
+   }
+  ]
  },
  {
   "id": "p3sij8QzONQ-14247",
@@ -1761,7 +1992,14 @@
    "a": "-100 is PyTorch's ignore index, so loss covers only completion tokens, with targets shifted one position from the inputs.",
    "q": "Why set prompt token labels to -100 when computing SFT loss?"
   },
-  "level": "advanced"
+  "level": "advanced",
+  "reads": [
+   {
+    "kind": "code",
+    "label": "vivekkalyanarangan30/llm_from_scratch",
+    "url": "https://github.com/vivekkalyanarangan30/llm_from_scratch"
+   }
+  ]
  },
  {
   "id": "p3sij8QzONQ-15826",
@@ -1789,7 +2027,14 @@
    "a": "Annotators choose the preferred response among several to the same instruction, and the reward model learns one scalar score per prompt-response pair.",
    "q": "How do annotator preference pairs train a reward model for RLHF?"
   },
-  "level": "intermediate"
+  "level": "intermediate",
+  "reads": [
+   {
+    "kind": "code",
+    "label": "vivekkalyanarangan30/llm_from_scratch",
+    "url": "https://github.com/vivekkalyanarangan30/llm_from_scratch"
+   }
+  ]
  },
  {
   "id": "p3sij8QzONQ-18295",
@@ -1817,7 +2062,14 @@
    "a": "The reference copies the SFT weights and stays frozen while the policy updates; measuring their divergence guards against drifting and forgetting.",
    "q": "Why does PPO keep a frozen reference model alongside the policy?"
   },
-  "level": "advanced"
+  "level": "advanced",
+  "reads": [
+   {
+    "kind": "code",
+    "label": "vivekkalyanarangan30/llm_from_scratch",
+    "url": "https://github.com/vivekkalyanarangan30/llm_from_scratch"
+   }
+  ]
  },
  {
   "id": "EL7Au1tzNxE-44",
@@ -1845,7 +2097,11 @@
    "a": "Models excel at pattern replication with many online examples, but compatibility and borrow-checking need reasoning from principles, not regurgitation.",
    "q": "Why might coding models struggle with Rust's borrow checker, per Gjengset?"
   },
-  "level": "intermediate"
+  "level": "intermediate",
+  "discuss": {
+   "url": "https://news.ycombinator.com/item?id=46673721",
+   "quote": "I found this one and sat down and watched the whole three hours."
+  }
  },
  {
   "id": "EL7Au1tzNxE-8304",
@@ -1873,7 +2129,11 @@
    "a": "Its context assumes files have not changed, so formatting can desync it; he suggests formatting after starting a new session.",
    "q": "Why might running a formatter mid-session confuse a coding agent?"
   },
-  "level": "intermediate"
+  "level": "intermediate",
+  "discuss": {
+   "url": "https://news.ycombinator.com/item?id=46673721",
+   "quote": "I found this one and sat down and watched the whole three hours."
+  }
  },
  {
   "id": "CEvIs9y1uog-122",
@@ -2171,7 +2431,14 @@
    "a": "Regular semantic chunking decides splits locally, left to right; the cluster chunker builds a similarity matrix over all pieces for global groups.",
    "q": "How does Chroma's cluster semantic chunker differ from regular semantic chunking?"
   },
-  "level": "advanced"
+  "level": "advanced",
+  "reads": [
+   {
+    "kind": "article",
+    "label": "ChromaDB Technical Report",
+    "url": "https://research.trychroma.com/evaluating-chunking"
+   }
+  ]
  },
  {
   "id": "Pk2BeaGbcTE-1818",
@@ -2199,7 +2466,19 @@
    "a": "Chunks of 200 to 400 tokens generally beat larger ones; adding overlap lowers efficiency, and a simple 200-character splitter with no overlap did well.",
    "q": "Which chunk sizes did Chroma's benchmark find generally beat larger chunks for RAG?"
   },
-  "level": "intermediate"
+  "level": "intermediate",
+  "reads": [
+   {
+    "kind": "article",
+    "label": "ChromaDB Technical Report",
+    "url": "https://research.trychroma.com/evaluating-chunking"
+   },
+   {
+    "kind": "code",
+    "label": "ChromaDB Report Repo",
+    "url": "https://github.com/brandonstarxel/chunking_evaluation"
+   }
+  ]
  },
  {
   "id": "vXiB0UdDhk8-1687",
@@ -2381,7 +2660,19 @@
   "source": "chapters",
   "subject": "reasoning models",
   "context": "Adam Lucek explains test-time compute scaling, the idea of spending more computing power while a model answers, in a video on o3-style reasoning. It answers why spending more compute at inference time can improve a model's reasoning.",
-  "level": "intermediate"
+  "level": "intermediate",
+  "reads": [
+   {
+    "kind": "article",
+    "label": "HF Blog - scaling test-time compute",
+    "url": "https://huggingface.co/spaces/HuggingFaceH4/blogpost-scaling-test-time-compute"
+   },
+   {
+    "kind": "paper",
+    "label": "Scaling LLM Test-Time Compute Optimally can be More Effective than…",
+    "url": "https://arxiv.org/abs/2408.03314"
+   }
+  ]
  },
  {
   "id": "QWoslkjR9W4-1228",
@@ -2399,7 +2690,14 @@
   "source": "chapters",
   "subject": "beam search",
   "context": "In the same Adam Lucek video on test-time compute, this part covers a search strategy that uses a verifier to score candidate answers. It is a concrete example of how a model can spend extra effort at answer time.",
-  "level": "intermediate"
+  "level": "intermediate",
+  "reads": [
+   {
+    "kind": "code",
+    "label": "Search & Learn",
+    "url": "https://github.com/huggingface/search-and-learn/tree/main/recipes"
+   }
+  ]
  },
  {
   "id": "ykfQD1_WPBQ-995",
@@ -2457,6 +2755,10 @@
    "q": "Why could digital AI be effectively immortal, unlike brains?"
   },
   "level": "intro",
+  "discuss": {
+   "url": "https://news.ycombinator.com/item?id=45805599",
+   "quote": "Geoffrey Hinton's recent lecture at the Royal Institute[1] is a fascinating watch."
+  },
   "more": true
  },
  {
@@ -2486,6 +2788,10 @@
    "q": "How can an action-conditioned world model plan toward a goal?"
   },
   "level": "advanced",
+  "discuss": {
+   "url": "https://news.ycombinator.com/item?id=47646726",
+   "quote": "this video probably contains the answers to your questions if you are open minded about it"
+  },
   "more": true
  },
  {
@@ -2602,6 +2908,13 @@
    "q": "Why do larger models share one concept space across languages?"
   },
   "level": "advanced",
+  "reads": [
+   {
+    "kind": "article",
+    "label": "Anthropic interpretability research post",
+    "url": "https://www.anthropic.com/news/tracing-thoughts-language-model"
+   }
+  ],
   "more": true
  },
  {
@@ -2660,6 +2973,18 @@
    "q": "Why is Q times K-transpose called the most interesting transformer operation?"
   },
   "level": "advanced",
+  "reads": [
+   {
+    "kind": "code",
+    "label": "vossenwout/llm-from-scratch",
+    "url": "https://github.com/vossenwout/llm-from-scratch"
+   },
+   {
+    "kind": "paper",
+    "label": "Attention Is All You Need",
+    "url": "https://arxiv.org/abs/1706.03762"
+   }
+  ],
   "more": true
  },
  {
@@ -2718,6 +3043,13 @@
    "q": "How does context change the vector for the word 'bank'?"
   },
   "level": "intro",
+  "reads": [
+   {
+    "kind": "code",
+    "label": "w3cj/how-llms-work",
+    "url": "https://github.com/w3cj/how-llms-work"
+   }
+  ],
   "more": true
  },
  {
@@ -2747,6 +3079,13 @@
    "q": "Why does minus infinity in the causal mask matter for decoder LLMs?"
   },
   "level": "advanced",
+  "reads": [
+   {
+    "kind": "code",
+    "label": "vivekkalyanarangan30/llm_from_scratch",
+    "url": "https://github.com/vivekkalyanarangan30/llm_from_scratch"
+   }
+  ],
   "more": true
  },
  {
@@ -2805,6 +3144,13 @@
    "q": "How do transformers let every word look at all others at once?"
   },
   "level": "intro",
+  "reads": [
+   {
+    "kind": "paper",
+    "label": "Attention Is All You Need",
+    "url": "https://arxiv.org/abs/1706.03762"
+   }
+  ],
   "more": true
  },
  {
@@ -2892,6 +3238,13 @@
    "q": "What do query and key vectors each contribute to self-attention?"
   },
   "level": "intro",
+  "reads": [
+   {
+    "kind": "paper",
+    "label": "Attention Is All You Need",
+    "url": "https://arxiv.org/abs/1706.03762"
+   }
+  ],
   "more": true
  },
  {
@@ -2921,6 +3274,13 @@
    "q": "Why must attention mask future tokens during language model training?"
   },
   "level": "intermediate",
+  "reads": [
+   {
+    "kind": "paper",
+    "label": "Attention Is All You Need",
+    "url": "https://arxiv.org/abs/1706.03762"
+   }
+  ],
   "more": true
  },
  {
@@ -3069,7 +3429,14 @@
   "source": "chapters",
   "subject": "ai trust ux",
   "context": "Emily Campbell, creator of the Shape of AI database of AI design patterns, is interviewed on the Dive Club show about designing AI experiences. This clip covers concrete trust patterns for agentic products, which are AI tools that act for a user.",
-  "level": "intermediate"
+  "level": "intermediate",
+  "reads": [
+   {
+    "kind": "article",
+    "label": "Shape of AI",
+    "url": "https://www.shapeof.ai/"
+   }
+  ]
  },
  {
   "id": "scsW6_2SPC4-3225",
@@ -3267,7 +3634,14 @@
   "source": "chapters",
   "subject": "ai pricing",
   "context": "Lenny's Podcast guest Madhavan Ramanujam, a pricing expert who advised over 250 companies, gives a practical framework for picking an AI pricing model, aimed at product managers.",
-  "level": "intermediate"
+  "level": "intermediate",
+  "reads": [
+   {
+    "kind": "article",
+    "label": "The art and science of pricing | Madhavan Ramanujam",
+    "url": "https://www.lennysnewsletter.com/p/the-art-and-science-of-pricing-madhavan"
+   }
+  ]
  },
  {
   "id": "PEDzBT-jNmI-65",
@@ -3285,7 +3659,14 @@
   "source": "chapters",
   "subject": "ai product design",
   "context": "Emily Campbell, creator of the Shape of AI database of design patterns, opens this Dive Club interview with a framework for designing AI products. It is a good place to start before the more specific patterns.",
-  "level": "intermediate"
+  "level": "intermediate",
+  "reads": [
+   {
+    "kind": "article",
+    "label": "Shape of AI",
+    "url": "https://www.shapeof.ai/"
+   }
+  ]
  },
  {
   "id": "KwhgfwOSToQ-359",
@@ -3394,6 +3775,13 @@
   "subject": "evals for pms",
   "context": "Kevin Weil, OpenAI's chief product officer who oversees ChatGPT and the API, speaks on Lenny's Podcast about how AI is changing product work. In this part he covers how evals shape product decisions.",
   "level": "intermediate",
+  "reads": [
+   {
+    "kind": "code",
+    "label": "OpenAI evals",
+    "url": "https://github.com/openai/evals"
+   }
+  ],
   "more": true
  },
  {
@@ -3527,6 +3915,13 @@
   "subject": "ai product iteration",
   "context": "Aishwarya Naresh Reganti and Kiriti Badam, who have helped launch more than 50 enterprise AI products at OpenAI, Google and Amazon, discuss AI product failures on Lenny's Podcast. This clip presents their approach for iterating on AI products safely.",
   "level": "intermediate",
+  "reads": [
+   {
+    "kind": "article",
+    "label": "Why your AI product needs a different development lifecycle",
+    "url": "https://www.lennysnewsletter.com/p/why-your-ai-product-needs-a-different"
+   }
+  ],
   "more": true
  },
  {

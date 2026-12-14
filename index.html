@@ -15,11 +15,11 @@
 <link rel="preconnect" href="https://i.ytimg.com">
 <script>window.__ytReady = new Promise((r) => { window.onYouTubeIframeAPIReady = r; });</script>
 <script async src="https://www.youtube.com/iframe_api"></script>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0b0c'/%3E%3Cpath d='M6 20h4l3-9 4 13 3-8h6' fill='none' stroke='%23e8ff6b' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0b0c'/%3E%3Cpath d='M6 20h4l3-9 4 13 3-8h6' fill='none' stroke='%23ffb547' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <style>
   :root {
     --bg: #0b0b0c; --card: #121214; --text: #f4f4f2; --muted: #9a9a96; --line: rgba(255,255,255,.12);
-    --accent: #e8ff6b; --accent-text: #0b0b0c; --chip: rgba(255,255,255,.08);
+    --accent: #ffb547; --accent-text: #1a1000; --chip: rgba(255,255,255,.08);
     --top: calc(env(safe-area-inset-top) + 56px);
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -93,6 +93,104 @@
   .src { font-size: 14px; color: rgba(255,255,255,.72); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
     overflow: hidden; }
   .src b { color: var(--text); font-weight: 600; }
+  .num { color: var(--text); font-weight: 700; }
+  .sg-l { display: grid; gap: 6px; margin: 12px 0; font-weight: 600; font-size: 14px; }
+  .sg-l span { color: var(--muted); font-weight: 500; }
+  .sg-l input, .sg-l textarea { font: inherit; font-weight: 500; color: var(--text); background: rgba(255,255,255,.07);
+    border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; resize: vertical; }
+  .sg-open { margin-top: 22px; }
+  @media (min-width: 900px) { #sheet > * { max-width: 760px; margin-left: auto; margin-right: auto; } }
+  .chip.streak { display: inline-flex; align-items: center; gap: 3px; color: var(--muted); }
+  .chip.streak svg { width: 15px; height: 15px; fill: currentColor; }
+  .chip.streak.on { color: var(--accent); }
+  .chip.newchip { color: var(--accent); }
+  .stage .tease { position: absolute; z-index: 4; left: 0; right: 0; top: 10px; margin: 0 auto; width: min(76%, 420px);
+    display: grid; gap: 2px; padding: 8px 12px; border-radius: 12px; text-align: left; background: rgba(0,0,0,.74);
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); animation: enter .35s ease-out; }
+  .stage .tease small { color: var(--accent); font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+  .stage .tease span { font-size: 14px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .stage:has(.tease) .pill { opacity: 0; }
+  .today-end { text-align: left; }
+  .today-end h2 { margin-bottom: 4px; }
+  .recap { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 14px; color: var(--muted); }
+  .recap li { display: flex; gap: 8px; } .recap li.ok { color: var(--text); }
+  .recap i { font-style: normal; color: var(--accent); width: 14px; flex: none; }
+  .recap-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 6px 0; }
+  .recap-stats div, .wk-grid div { display: grid; gap: 2px; padding: 10px; border-radius: 12px; background: rgba(255,255,255,.07); }
+  .recap-stats b, .wk-grid b { display: flex; align-items: center; gap: 3px; font-size: 22px; }
+  .recap-stats b svg, .wk-grid b svg { width: 18px; height: 18px; fill: var(--accent); }
+  .recap-stats span, .wk-grid span { font-size: 12px; color: var(--muted); }
+  .onboard { max-height: 92vh; overflow-y: auto; }
+  .ob-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px 0 14px; }
+  .ob { display: grid; gap: 4px; align-content: start; padding: 10px; border-radius: 12px; text-align: left; font-size: 13.5px; font-weight: 600;
+    line-height: 1.25; background: rgba(255,255,255,.07); border: 1.5px solid transparent; }
+  .ob small { color: var(--muted); font-size: 11px; font-weight: 600; }
+  .ob[aria-pressed="true"] { border-color: var(--accent); background: rgba(255,255,255,.12); }
+  .ob-go:disabled { opacity: .45; }
+  .streak-big { display: flex; align-items: baseline; gap: 8px; margin: 8px 0 14px; }
+  .streak-big svg { width: 34px; height: 34px; fill: var(--accent); align-self: center; }
+  .streak-big b { font-size: 56px; line-height: 1; } .streak-big span { color: var(--muted); font-size: 18px; }
+  .streak-days { display: grid; grid-template-columns: repeat(14, 1fr); gap: 4px; margin-bottom: 14px; }
+  .streak-days i { aspect-ratio: 1; border-radius: 6px; background: rgba(255,255,255,.08); display: grid; place-items: end center; font-style: normal; }
+  .streak-days i.on { background: var(--accent); } .streak-days i.today { outline: 1.5px solid var(--text); }
+  .streak-days span { font-size: 9px; color: rgba(255,255,255,.5); transform: translateY(14px); }
+  .streak-days i.on span { color: rgba(255,255,255,.5); }
+  .wk-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 6px 0 8px; }
+  .wk-subj { display: flex; flex-wrap: wrap; gap: 6px; }
+  .wk-subj span { padding: 5px 10px; border-radius: 999px; background: rgba(255,255,255,.08); font-size: 13px; }
+  .wk-subj.m span { color: var(--accent); }
+  .wk-share { margin-top: 16px; }
+  #week-pill { position: fixed; z-index: 21; right: 16px; top: calc(env(safe-area-inset-top) + 62px);
+    display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 999px;
+    background: #fff; color: #000; font-weight: 700; font-size: 13px; box-shadow: 0 6px 20px rgba(0,0,0,.4); }
+  #week-pill[hidden] { display: none; }
+  #week-pill svg { width: 15px; height: 15px; fill: currentColor; }
+  #recall-pill:not([hidden]) ~ #week-pill { top: calc(env(safe-area-inset-top) + 106px); }
+  body.immersive #week-pill { display: none; }
+  .reads { display: flex; gap: 8px; margin: -4px 0 0; overflow-x: auto; scrollbar-width: none; font-size: 13px; }
+  .reads::-webkit-scrollbar { display: none; }
+  .reads a { flex: none; max-width: 78vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 5px 10px;
+    border-radius: 8px; background: rgba(255,255,255,.08); color: rgba(255,255,255,.85); text-decoration: none; }
+  .reads a b { margin-right: 6px; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+  .reads a.hn b { color: #ff7043; }
+  .stage .fastpill { position: absolute; z-index: 3; left: 50%; top: 10px; transform: translateX(-50%); padding: 6px 12px; border-radius: 999px;
+    background: rgba(0,0,0,.7); font-size: 13px; font-weight: 700; opacity: 0; pointer-events: none; transition: opacity .15s; }
+  .stage.fast .fastpill { opacity: 1; }
+  .stage.fast .pill { opacity: 0; }
+  .tap { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+  .card > .qc { position: absolute; inset: 0; z-index: 6; display: flex; flex-direction: column; justify-content: center; gap: 16px;
+    padding: var(--top) 24px 40px; background: rgba(8,8,10,.84); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    animation: enter .3s ease-out; }
+  .qc h3 { margin: 0; font-size: 24px; line-height: 1.2; letter-spacing: -.01em; }
+  .qc-k { display: flex; align-items: center; gap: 6px; margin: 0; color: var(--accent); font-size: 12px; font-weight: 700;
+    letter-spacing: .08em; text-transform: uppercase; }
+  .qc-k svg { width: 16px; height: 16px; fill: currentColor; }
+  .qc-a p { margin: 0 0 14px; font-size: 16px; line-height: 1.45; color: rgba(255,255,255,.85); }
+  .qc-show { align-self: flex-start; }
+  .qc-skip { align-self: flex-start; color: var(--muted); font-size: 13px; text-decoration: underline; text-underline-offset: 3px; }
+  .vt { display: flex; align-items: center; gap: 6px; margin: 4px 0 2px; flex-wrap: wrap; }
+  .vt span { color: var(--muted); font-size: 13px; margin-right: 4px; }
+  .vt button { padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,.1); font-size: 13px; font-weight: 600; }
+  .vt button[aria-pressed="true"] { background: var(--accent); color: var(--accent-text); }
+  .m-label { margin: 14px 0 6px; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .m-row { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; width: 100%; padding: 9px 12px; margin-bottom: 6px; text-align: left;
+    border-radius: 10px; background: rgba(255,255,255,.06); }
+  .m-row > span { font-weight: 600; font-size: 14px; }
+  .m-row small { grid-column: 1 / -1; color: var(--muted); font-size: 12px; }
+  .m-row.mastered small { color: var(--accent); font-weight: 700; }
+  .m-bar { position: relative; height: 6px; border-radius: 3px; background: rgba(255,255,255,.1); margin: -4px 0 6px; overflow: hidden; }
+  .m-bar i, .m-bar b { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 3px; }
+  .m-bar i { background: rgba(255,255,255,.35); } .m-bar b { background: var(--accent); }
+  .m-row.start { background: rgba(255,255,255,.1); outline: 1.5px solid var(--accent); }
+  .dots { display: flex; gap: 3px; align-items: center; font-style: normal; }
+  .dots i { width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,.18); }
+  .dots i.sn { background: rgba(255,255,255,.7); }
+  .dots i.sv { background: var(--accent); }
+  .reason { display: flex; align-items: center; gap: 6px; margin: -6px 0 -4px; font-size: 12.5px; color: rgba(255,255,255,.62); }
+  .reason svg { width: 13px; height: 13px; flex: none; fill: currentColor; }
+  .reason span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .reason.you { color: var(--accent); }
+  .reason.x { color: #b9a7ff; }
   .why { font-size: 14px; color: rgba(255,255,255,.72); margin: -4px 0 0; }
   /* summary from the transcript: 3 lines, tap to open the key points */
   .ctx-l { display: block; margin-bottom: 1px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
@@ -121,7 +219,11 @@
     display: grid; justify-items: center; gap: 8px; color: rgba(255,255,255,.6); font-weight: 700; font-size: 13px;
     opacity: 0; transition: transform .18s, color .18s; pointer-events: none; }
   #swipe-hint svg { width: 30px; height: 30px; fill: currentColor; }
-  #swipe-hint.armed { color: var(--accent); transform: translateY(-50%) scale(1.08); }
+  #swipe-hint.armed, #deeper-hint.armed { color: var(--accent); transform: translateY(-50%) scale(1.08); }
+  #deeper-hint { position: fixed; z-index: 0; top: 50%; left: 22px; max-width: 34vw; transform: translateY(-50%) scale(.85);
+    display: grid; justify-items: center; gap: 8px; color: rgba(255,255,255,.6); font-weight: 700; font-size: 13px; text-align: center;
+    opacity: 0; transition: transform .18s, color .18s; pointer-events: none; }
+  #deeper-hint svg { width: 30px; height: 30px; fill: currentColor; }
   .card.leaving { transition: transform .32s cubic-bezier(.5,0,.75,0), opacity .32s; }
   .card.springback { transition: transform .38s cubic-bezier(.2,1.5,.4,1), opacity .25s; }
   .card.entering { animation: enter .42s cubic-bezier(.2,.9,.3,1); }
@@ -365,6 +467,7 @@
 <body>
 <header><nav class="chips" id="chips" aria-label="Topics"></nav></header>
 <main id="feed" aria-live="polite"></main>
+<div id="deeper-hint" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 11h12.2l-5.6-5.6L12 4l8 8-8 8-1.4-1.4 5.6-5.6H4v-2z"/></svg><span>Go deeper</span></div>
 <div id="swipe-hint" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 19a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg><span>Remove video</span></div>
 <div id="mode" hidden></div>
 <div id="tips" hidden></div>
@@ -372,17 +475,24 @@
 <section id="search" class="panel" hidden aria-label="Search"></section>
 <section id="sheet" hidden></section>
 <button id="recall-pill" hidden></button>
+<button id="week-pill" hidden></button>
 <div id="keys" aria-hidden="true">↑ ↓ next · Space pause · M sound · F full screen · T today · S save · X remove · / search · B browse · R recall · L listen</div>
 <div id="toast" role="status"></div>
 
 <script>
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+// Anonymous counts: set COUNTER to a GoatCounter site (https://www.goatcounter.com, free, no cookies), e.g.
+// "https://slopless.goatcounter.com/count". Empty = nothing is ever sent. Only event names are counted (which
+// features get used), never clips, answers or anything about you. Do Not Track and the in-app switch turn it off.
+const COUNTER = "";
 const store = {
   get(k, d) { try { const v = localStorage.getItem("ss:" + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
   set(k, v) { try { localStorage.setItem("ss:" + k, JSON.stringify(v)); } catch {} },
 };
 const ICON = {
+  bolt: '<svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg>',
+  spark: '<svg viewBox="0 0 24 24"><path d="M12 2l2.2 6.6L21 11l-6.8 2.4L12 20l-2.2-6.6L3 11l6.8-2.4L12 2z"/></svg>',
   headphones: '<svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-9 9v6a3 3 0 0 0 3 3h1v-7H5v-2a7 7 0 0 1 14 0v2h-2v7h1a3 3 0 0 0 3-3v-6a9 9 0 0 0-9-9z"/></svg>',
   pause: '<svg viewBox="0 0 24 24"><path d="M7 5h4v14H7V5zm6 0h4v14h-4V5z"/></svg>',
   next: '<svg viewBox="0 0 24 24"><path d="M6 5l9 7-9 7V5zm10 0h2v14h-2V5z"/></svg>',
@@ -412,7 +522,9 @@ async function load() {
   paths = Array.isArray(pa) ? pa : []; debates = Array.isArray(de) ? de : []; posts = (Array.isArray(po) ? po : []).filter((x) => !xHidden.has(x.id));
   topics = t.filter((x) => c.some((k) => k.topic === x.id));
   clips = c;
+  const freshBefore = fresh.size;
   markNew();
+  const arrived = clips.filter((c) => isNew(c) && available(c)).length;
   bestOf = {};
   for (const k of clips) if (!bestOf[k.vid] || k.substance > bestOf[k.vid].substance) bestOf[k.vid] = k;
   const ids = topics.map((x) => x.id);
@@ -423,8 +535,12 @@ async function load() {
   $("#mode").addEventListener("click", () => { renderFeed(); renderChips(); });
   if (!(shared && playFirst({ id: shared, vid: shared.slice(0, 11), start: +shared.slice(12) }))) renderFeed();
   if (shared) window.history.replaceState(null, "", location.pathname);
-  updateRecallPill();
-  if (!store.get("tipsSeen", false) && !shared) setTimeout(showTips, 900);
+  updateRecallPill(); updateWeekPill(); checkMastery();
+  if (store.get("visitDay", "") !== dayKey()) { store.set("visitDay", dayKey()); track("visit-day"); }
+  const firstRun = !store.get("onboarded", false) && !history.length && !saved.length;
+  if (firstRun && !shared) { if (!showOnboard()) setTimeout(showTips, 900); }
+  else if (!store.get("tipsSeen", false) && !shared) setTimeout(showTips, 900);
+  else if (fresh.size > freshBefore && arrived) setTimeout(() => toast(`${arrived} new clip${arrived === 1 ? "" : "s"} since your last visit`, "Watch", openNew, 8000), 1200);
 }
 
 function isSeen(c) {
@@ -451,6 +567,55 @@ function weekStats() {
   const secs = Object.entries(watchLog).filter(([d]) => d >= cutoff).reduce((a, [, s]) => a + s, 0);
   const n = history.filter((h) => h.kind === "watched" && h.at >= since).length;
   return { n, min: Math.round(secs / 60) };
+}
+const countsOn = () => !!COUNTER && navigator.doNotTrack !== "1" && store.get("counts", true);
+function track(name) {
+  if (!countsOn()) return;
+  try { fetch(`${COUNTER}?p=${encodeURIComponent("/e/" + name)}&t=${encodeURIComponent(name)}&e=true&rnd=${Math.random().toString(36).slice(2)}`,
+              { mode: "no-cors", keepalive: true, credentials: "omit" }); } catch {}
+}
+
+// ---------- Learning streak: a day counts when you answer one Recall or Quick check question (right or wrong),
+// not when you watch. One missed day a week is forgiven. Local dates.
+const dayKey = (t = Date.now()) => { const d = new Date(t); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
+let learnDays = store.get("learnDays", []);        // "YYYY-MM-DD" days with at least one answer
+let answers = store.get("answers", []);            // newest first: { id, ok, at } for every Recall / Quick check answer
+let picks = store.get("picks", []);                // { id, at }: clips picked on the first screen (seed the learning feed)
+let mastered = store.get("mastered", {});          // subject -> when it was mastered
+function streak() {
+  const done = new Set(learnDays), noon = new Date(); noon.setHours(12, 0, 0, 0);
+  const day = (k) => dayKey(noon.getTime() - k * 864e5);
+  const today = done.has(day(0));
+  let n = 0, lastGap = -99, gaps = 0;
+  for (let k = today ? 0 : 1; k < 800; k++) {
+    if (done.has(day(k))) { n++; continue; }
+    if (n && k - lastGap >= 7 && done.has(day(k + 1))) { lastGap = k; gaps++; continue; }   // one free miss a week
+    break;
+  }
+  return { n, today, forgiven: gaps };
+}
+function logAnswer(c, ok) {
+  answers = [{ id: c.id, ok, at: Date.now() }, ...answers].slice(0, 800); store.set("answers", answers);
+  const first = !learnDays.includes(dayKey());
+  if (first) { learnDays = [...learnDays, dayKey()].slice(-800); store.set("learnDays", learnDays); track("streak-day"); }
+  const news = checkMastery();
+  renderChips();
+  if (news.length) return `Mastered: ${news.join(", ")} ✓`;
+  if (first) { const n = streak().n; return n > 1 ? `${n}-day learning streak ✓` : "Learning streak started ✓ One question a day keeps it going"; }
+  return "";
+}
+// A subject is mastered when you've watched every clip in it and got each of its questions right at least once.
+function subjectClips(subj) {
+  const all = clips.filter((c) => c.subject === subj && clipOk(c)), main = all.filter((c) => !c.more);
+  return main.length ? main : all;
+}
+const isMastered = (subj) => { const l = subjectClips(subj); return l.length > 0 && l.every((c) => isSeen(c) && (!c.quiz || (recall[c.id]?.box || 0) >= 1)); };
+function checkMastery() {
+  const news = [];
+  for (const subj of new Set(clips.map((c) => c.subject).filter(Boolean)))
+    if (!mastered[subj] && isMastered(subj)) { mastered[subj] = Date.now(); news.push(subj); }
+  if (news.length) { store.set("mastered", mastered); buzz(30); }
+  return news;
 }
 let saved = store.get("saved", []);               // newest first: clips you saved
 let rate = store.get("rate", 1);                   // playback speed, remembered
@@ -492,7 +657,11 @@ function logHistory(c, kind) {
 function renderChips() {
   const all = selected.length === topics.length && !historyOpen && !searchOpen && !sheetOpen && feedMode !== "today";
   const count = (id) => clips.filter((c) => c.topic === id && available(c)).length;
-  $("#chips").innerHTML = todayChip() + (topics.length > 1 ? `<button class="chip" data-id="*" aria-pressed="${all}">Mix</button>` : "") +
+  const st = streak(), newN = clips.filter((c) => isNew(c) && available(c)).length;
+  $("#chips").innerHTML = todayChip() +
+    (clips.some((c) => c.quiz) ? `<button class="chip streak${st.today ? " on" : ""}" data-id="streak" aria-label="Learning streak: ${st.n} day${st.n === 1 ? "" : "s"}${st.today ? ", done today" : ""}">${ICON.bolt}${st.n}</button>` : "") +
+    (newN ? `<button class="chip newchip" data-id="new" aria-pressed="${feedMode === "new"}">New<span class="n">${newN}</span></button>` : "") +
+    (topics.length > 1 ? `<button class="chip" data-id="*" aria-pressed="${all}">Mix</button>` : "") +
     topics.map((t) => `<button class="chip" data-id="${esc(t.id)}" aria-pressed="${!historyOpen && !searchOpen && !sheetOpen && feedMode !== "today" && !all && selected.includes(t.id) && selected.length < topics.length}">
       ${esc(t.name)}<span class="n">${count(t.id)}</span></button>`).join("") +
     `<button class="chip lvlchip" data-id="level" aria-pressed="${level !== "any"}" aria-label="Level">${esc(LEVEL_NAME[level])}</button>` +
@@ -503,6 +672,8 @@ function renderChips() {
 }
 $("#chips").addEventListener("click", (e) => {
   const b = e.target.closest(".chip"); if (!b) return;
+  if (b.dataset.id === "streak") { openStreak(); return; }
+  if (b.dataset.id === "new") { feedMode === "new" ? (renderFeed(), renderChips()) : openNew(); return; }
   if (b.dataset.id === "today") { feedMode === "today" ? (renderFeed(), renderChips()) : openToday(); return; }
   if (b.dataset.id === "history") { historyOpen ? closeHistory() : openHistory(); return; }
   if (b.dataset.id === "search") { searchOpen ? closeSearch() : openSearch(); return; }
@@ -524,22 +695,107 @@ $("#chips").addEventListener("click", (e) => {
 // ---------- feed: round-robin across selected topics, unseen first, best substance first
 const GAP = 6;   // cards between two clips of the same video
 function buildOrder() {
+  taste = tasteModel(); explore = new Set();
   const ok = clips.filter(available);
   return interleave(ok.filter((c) => isNew(c) && !skips[c.id]))
     .concat(interleave(ok.filter((c) => !isNew(c) && !skips[c.id])))
     .concat(interleave(ok.filter((c) => skips[c.id])));
 }
 function interleave(list) {
-  const lanes = selected.map((id) => list.filter((c) => c.topic === id).sort((a, b) => b.substance - a.substance));
+  const lanes = selected.map((id) => list.filter((c) => c.topic === id).sort((a, b) => rank(b) - rank(a)));
   const out = [];
   for (let i = 0; lanes.some((l) => l.length); i++) {
     const l = lanes[i % lanes.length]; if (!l.length) continue;
-    const recent = new Set(out.slice(-GAP).map((c) => c.vid));
-    const j = l.findIndex((c) => !recent.has(c.vid));
+    const recent = new Set(out.slice(-GAP).map((c) => c.vid)), near = new Set(out.slice(-3).map((c) => c.subject));
+    const fits = (c) => !recent.has(c.vid) && !near.has(c.subject);   // no same video within 6 cards, no same subject within 3
+    let j = -1;
+    // every EXPLORE-th card: the best clip you have shown no taste for either way, so the feed doesn't narrow to a bubble
+    const every = VARIETY[variety].every;
+    if (taste.learned && out.length % every === every - 1) {
+      j = l.reduce((b, c, k) => !recent.has(c.vid) && unfamiliar(c) && (b < 0 || c.substance > l[b].substance) ? k : b, -1);
+      if (j >= 0) explore.add(l[j].id);
+    }
+    if (j < 0) j = l.findIndex(fits);
+    if (j < 0) j = l.findIndex((c) => !recent.has(c.vid));
     out.push(l.splice(j < 0 ? 0 : j, 1)[0]);
   }
   return out;
 }
+// ---------- learning feed: what you saved, watched past halfway, skipped and removed reorders the unseen clips.
+// It is worked out from data this device already keeps (Saved, History, skips), so nothing new is sent anywhere,
+// and Undo, Unsave, Restore and "Clear watch history" undo what it learned too. Time on a card is not a signal.
+// Variety (Browse → Your map): how often a card is outside your usual, and how far your taste can move a clip.
+const VARIETY = {
+  focused: { name: "Focused", every: 15, cap: 3.5, hint: "Mostly what you like. One card in 15 is something new." },
+  balanced: { name: "Balanced", every: 7, cap: 2.5, hint: "What you like, the best clips, and one card in 7 that's new to you." },
+  explore: { name: "Explore", every: 4, cap: 1.5, hint: "Best clips first, your taste counts less, and one card in 4 is new to you." },
+};
+let variety = VARIETY[store.get("variety", "")] ? store.get("variety") : "balanced";
+const SIGNAL = { save: 3, pick: 2, watched: 1, skip: -1.5, removed: -3 };
+const HALF_LIFE = 45 * 864e5;                      // a signal counts half after 45 days
+const STOP = new Set(["ai", "vs", "for", "the", "and", "with", "llm", "model", "models"]);
+const wordsOf = (s) => String(s || "").toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length > 2 && !STOP.has(w));
+let tasteSince = store.get("tasteSince", 0), tasteBase = store.get("tasteBase", {});   // "Reset what the feed learned"
+let taste = null, explore = new Set();
+function tasteModel() {
+  const t = { subj: {}, word: {}, ch: {}, ev: {}, learned: false }, now = Date.now();
+  const bump = (m, k, w) => { if (k) m[k] = (m[k] || 0) + w; };
+  const note = (key, kind, subj) => { const e = (t.ev[key] ||= { save: 0, pick: 0, watched: 0, subj }); e[kind]++; };
+  const add = (ref, kind, at) => {
+    const c = findClip(ref); if (!c) return;
+    const w = SIGNAL[kind] * (at ? 0.5 ** ((now - at) / HALF_LIFE) : 1);
+    bump(t.subj, c.subject, w);
+    for (const x of wordsOf(c.subject)) bump(t.word, x, w / 2);
+    bump(t.ch, c.channel, w * 0.6);
+    if (w > 0) { t.learned = true; note("s:" + c.subject, kind, c.subject);
+      for (const x of wordsOf(c.subject)) note("w:" + x, kind, c.subject); note("c:" + c.channel, kind); }
+  };
+  for (const s of saved) if ((s.at || 0) > tasteSince) add(s, "save", s.at);
+  for (const s of picks) if ((s.at || 0) > tasteSince) add(s, "pick", s.at);
+  for (const h of history) if (h.at > tasteSince && (h.kind === "watched" || h.kind === "removed")) add(h, h.kind, h.at);
+  for (const [id, n] of Object.entries(skips)) for (let k = n - (tasteBase[id] || 0); k > 0; k--) add({ id }, "skip");
+  return t;
+}
+const tasteRaw = (c) => {
+  const t = taste || (taste = tasteModel());
+  return (t.subj[c.subject] || 0) + wordsOf(c.subject).reduce((a, w) => a + (t.word[w] || 0), 0) + (t.ch[c.channel] || 0);
+};
+const affinity = (c) => VARIETY[variety].cap * Math.tanh(tasteRaw(c) / 6);   // a few points at most either way on the 10-point substance score
+const rank = (c) => c.substance + affinity(c);
+const unfamiliar = (c) => { const r = tasteRaw(c); return r > -1 && r <= 0.3; };
+// One line on each card: why it is here. Only true statements from your own history or the pipeline's scores.
+function reasonOf(c) {
+  if (explore.has(c.id)) return { text: "Something outside your usual, to keep the feed broad", cls: "x" };
+  const t = taste || (taste = tasteModel());
+  if (affinity(c) > 0.3) {
+    const n = (k) => k === 1 ? "a clip" : `${k} clips`;
+    const s = t.ev["s:" + c.subject], ch = t.ev["c:" + c.channel];
+    const w = wordsOf(c.subject).map((x) => t.ev["w:" + x]).filter((e) => e && e.subj !== c.subject)
+      .sort((a, b) => b.save - a.save || b.pick - a.pick || b.watched - a.watched)[0];
+    if (s?.save) return { text: `You saved ${n(s.save)} on ${c.subject}`, cls: "you" };
+    if (w?.save) return { text: `Close to ${w.subj}, which you saved`, cls: "you" };
+    if (ch?.save) return { text: `You saved ${n(ch.save)} from ${c.channel}`, cls: "you" };
+    if (s?.pick) return { text: `You picked ${c.subject} when you started`, cls: "you" };
+    if (w?.pick) return { text: `Close to ${w.subj}, which you picked`, cls: "you" };
+    if (s?.watched) return { text: `You watched ${n(s.watched)} on ${c.subject}`, cls: "you" };
+    if (w?.watched) return { text: `Close to ${w.subj}, which you watched`, cls: "you" };
+    if (ch?.watched) return { text: `You watched ${n(ch.watched)} from ${c.channel}`, cls: "you" };
+  }
+  const sub = `rated ${c.substance}/10 for substance`;
+  if (isNew(c)) return { text: `New this week, ${sub}`, cls: "" };
+  if (c.substance >= 9) return { text: `Top pick: ${sub}`, cls: "" };
+  if (c.hn) return { text: `Talked about on Hacker News, ${sub}`, cls: "" };
+  return { text: sub[0].toUpperCase() + sub.slice(1), cls: "" };
+}
+function resetTaste() {
+  const prev = { since: tasteSince, base: tasteBase };
+  tasteSince = Date.now(); tasteBase = { ...skips };
+  store.set("tasteSince", tasteSince); store.set("tasteBase", tasteBase);
+  toast("The feed starts learning from scratch", "Undo", () => {
+    tasteSince = prev.since; tasteBase = prev.base; store.set("tasteSince", tasteSince); store.set("tasteBase", tasteBase);
+  });
+}
+
 // Unseen clips from the same video that are not right after this card.
 const moreFrom = (i) => order.filter((c, k) => k > i + 1 && c.vid === order[i].vid);
 const clipOk = (x) => !removed.has(x.vid) && !flags[x.id];
@@ -559,6 +815,20 @@ function moreOptions(c, i) {
            subject: subj.length };
 }
 
+// Numbers that carry the point ("40% fewer", "3× faster", "$2M", "1.5 billion") stand out in summaries and points.
+const NUM_RE = /(^|[^\w.#&-])(\$?\d+(?:[.,]\d+)*)(\s?(?:%|×|x(?![a-z])|times|percent|billion|million|thousand|[kKMBT](?![a-z])|ms(?![a-z])|seconds?|minutes?|hours?|days?|weeks?|months?|years?|tokens?|parameters?|params|GPUs?|layers?|dimensions?))?/g;
+const hiNums = (t) => esc(t).replace(NUM_RE, (m, pre, n, unit) => {
+  const v = parseFloat(n.replace(/[$,]/g, ""));
+  if (!unit && !n.startsWith("$") && (v < 100 || /^(19|20)\d\d$/.test(n))) return m;
+  return `${pre}<b class="num">${n}${unit || ""}</b>`;
+});
+// "Read" and "Discuss": sources the speaker points to (from the video description, picked per clip by the pipeline)
+// and, for clips Hacker News recommends, one real HN comment (via HackerTube, ODC-By).
+const READ_KIND = { paper: "Paper", code: "Code", article: "Read", docs: "Docs" };
+const readsHTML = (c) => !(c.reads?.length || c.discuss) ? "" : `<p class="reads">${(c.reads || []).map((r) =>
+  `<a href="${esc(r.url)}" target="_blank" rel="noopener"><b>${READ_KIND[r.kind] || "Read"}</b>${esc(r.label)}</a>`).join("")}${c.discuss ?
+  `<a class="hn" href="${esc(c.discuss.url)}" target="_blank" rel="noopener" title="${esc(c.discuss.quote || "")}"><b>HN</b>${c.discuss.quote ? `“${esc(c.discuss.quote)}”` : "Discussed on Hacker News"}</a>` : ""}</p>`;
+
 let order = [];
 const topicName = () => Object.fromEntries(topics.map((t) => [t.id, t.name]));
 function cardHTML(c, i, name) {
@@ -567,6 +837,7 @@ function cardHTML(c, i, name) {
     <article class="card" data-i="${i}" data-vid="${esc(c.vid)}">
       <div class="bg"></div>
       <div class="meta-top">${tagOf[c.id] ? `<span class="step-tag ${tagOf[c.id].cls}">${esc(tagOf[c.id].text)}</span>` : ""}${isNew(c) ? `<span class="new">New</span>` : ""}<span class="tag">${esc(name[c.topic])}</span><span>·</span><span>${fmtTime(c.end - c.start)}</span>${c.short ? `<span>·</span><span class="lvl">Short</span>` : ""}${c.level ? `<span>·</span><span class="lvl">${LEVEL_NAME[c.level]}</span>` : ""}</div>
+      ${!feedMode || feedMode === "today" ? (({ text, cls }) => `<p class="reason ${cls}">${ICON.spark}<span>${esc(text)}</span></p>`)(reasonOf(c)) : ""}
       <h2 class="hook">${esc(c.hook)}</h2>
       <div class="stage${c.short ? " vert" : ""}">
         <div class="slot"></div>
@@ -577,17 +848,19 @@ function cardHTML(c, i, name) {
         <button class="fs" aria-label="Full screen">${document.body.classList.contains("immersive") ? ICON.shrink : ICON.expand}</button>
         <span class="burst">${ICON.heart}</span>
         <div class="pill">${ICON.muted}Tap for sound</div>
+        <div class="fastpill">2× ▸▸</div>
         <div class="bar"><i></i></div>
       </div>
       <div class="src"><span class="ch" role="link" tabindex="0" data-ch="${esc(c.channel)}">${esc(c.channel)}</span> · <a class="title-link" href="https://www.youtube.com/watch?v=${esc(c.vid)}&t=${c.start}s"
         target="_blank" rel="noopener" title="Watch the full video on YouTube">${esc(c.title)}</a></div>
       ${c.summary ? `<button class="sum" aria-expanded="false">
           ${c.context ? `<b class="ctx-l">Why watch</b>` : ""}
-          <span class="sum-text">${esc(c.context || c.summary)}</span>
-          ${c.context ? `<span class="sum-extra"><span class="sum-detail">${esc(c.summary)}</span>` : `<span class="sum-extra">`}
-            ${(c.points || []).length ? `<ul class="points">${c.points.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}</span>
+          <span class="sum-text">${hiNums(c.context || c.summary)}</span>
+          ${c.context ? `<span class="sum-extra"><span class="sum-detail">${hiNums(c.summary)}</span>` : `<span class="sum-extra">`}
+            ${(c.points || []).length ? `<ul class="points">${c.points.map((x) => `<li>${hiNums(x)}</li>`).join("")}</ul>` : ""}</span>
           <span class="sum-more">${c.context ? "Details" : "Key points"}</span>
-        </button>` : c.context ? `<p class="sum static"><b class="ctx-l">Why watch</b>${esc(c.context)}</p>` : `<p class="why">${esc(c.why)}</p>`}
+        </button>` : c.context ? `<p class="sum static"><b class="ctx-l">Why watch</b>${hiNums(c.context)}</p>` : `<p class="why">${hiNums(c.why)}</p>`}
+      ${readsHTML(c)}
       <div class="actions">
         <button class="pill-btn save" aria-pressed="${isSaved(c)}">${isSaved(c) ? ICON.bookmarkOn : ICON.bookmark}<span>${isSaved(c) ? "Saved" : "Save"}</span></button>
         <button class="pill-btn share">${ICON.share}<span>Share</span></button>
@@ -597,9 +870,23 @@ function cardHTML(c, i, name) {
     </article>`;
 }
 const endCardHTML = () => feedMode === "today" ? todayEndCard() : feedMode ? listEndCard() : mainEndCard();
-const todayEndCard = () => `
-    <div class="empty card"><h2>Done for today ✓</h2><p>That was today's five. Fresh ones tomorrow, so there's no need to scroll forever.</p>
-      <button class="btn ghost" id="back-feed">Keep scrolling anyway</button></div>`;
+const todayEndCard = () => `<div class="empty card today-end">${todayRecapHTML()}</div>`;
+function todayRecapHTML() {
+  const five = todaysFive(), done = five.filter(isSeen).length, st = streak();
+  const start = new Date(); start.setHours(0, 0, 0, 0);
+  const qs = answers.filter((a) => a.at >= start.getTime()), right = qs.filter((a) => a.ok).length;
+  const nMastered = Object.keys(mastered).length, due = recallQueue().length;
+  return `<h2>${done === five.length ? "Done for today ✓" : `${done} of ${five.length} today`}</h2>
+    <ul class="recap">${five.map((c) => `<li class="${isSeen(c) ? "ok" : ""}"><i>${isSeen(c) ? "✓" : "○"}</i>${esc(c.hook)}</li>`).join("")}</ul>
+    <div class="recap-stats">
+      <div><b>${ICON.bolt}${st.n}</b><span>day streak${st.today ? "" : " · answer one question to keep it"}</span></div>
+      <div><b>${qs.length ? `${right}/${qs.length}` : "–"}</b><span>questions right today</span></div>
+      <div><b>${nMastered}</b><span>subject${nMastered === 1 ? "" : "s"} mastered</span></div>
+    </div>
+    ${!st.today && due ? `<button class="btn" id="end-recall">${ICON.brain}Answer ${due === 1 ? "one question" : `${due} questions`}</button>` : ""}
+    <p>Five new ones tomorrow, so there's no need to scroll forever.</p>
+    <button class="btn ghost" id="back-feed">Keep scrolling anyway</button>`;
+}
 const listEndCard = () => `
     <div class="empty card"><h2>${{ path: "End of the path", debate: "End of the debate", talk: "End of the talk" }[feedMode] || "End of the list"}</h2><p>That's all of them.</p>
       <button class="btn ghost" id="back-feed">Back to the feed</button></div>`;
@@ -607,10 +894,13 @@ const mainEndCard = () => `
     <div class="empty card"><h2>You're caught up</h2><p>${clips.filter(isSeen).length} clips watched. New clips land when the pipeline runs.
       Removed videos and your watch history are under <b>History</b>.</p>
       <button class="btn ghost" id="reset">Watch them again</button>
+      <button class="btn ghost" id="suggest">Suggest a topic</button>
       <p style="font-size:12px">HN picks via <a href="https://hackertube.org">HackerTube</a> (ODC-By)</p></div>`;
 function wireTail() {
   const rs = $("#reset"); if (rs) rs.onclick = () => { seen.clear(); store.set("seen", []); skips = {}; store.set("skips", {}); renderChips(); renderFeed(); };
   const bf = $("#back-feed"); if (bf) bf.onclick = () => { renderFeed(); renderChips(); };
+  const er = $("#end-recall"); if (er) er.onclick = openRecall;
+  const sg = $("#suggest"); if (sg) sg.onclick = openSuggest;
   document.querySelectorAll(".card[data-i]").forEach((el) => { io.observe(el); ioNear.observe(el); });
 }
 
@@ -860,8 +1150,11 @@ async function activate(card) {
   const c = order[i], stage = card.querySelector(".stage"), bar = card.querySelector(".bar i");
   if (entry.ready) startPlayback(entry, c, stage);
   watched = 0; watchedClip = c; free = false;
+  document.querySelectorAll(".tease").forEach((el) => el.remove());
+  let teased = false;
   tick = setInterval(() => {
     const t = player?.getCurrentTime?.(); if (t == null || activeIdx !== i) return;
+    if (!teased && t >= c.end - 10 && t < c.end) { teased = true; tease(card, i); }
     if (player.getPlayerState?.() === YT.PlayerState.PLAYING) {
       watched = Math.max(watched, t - c.start);   // speed-proof
       addWatchTime(0.25);
@@ -889,8 +1182,9 @@ function markSeen(c) {
   if (seen.has(c.id)) return;
   seen.add(c.id); store.set("seen", [...seen]);
   if (fresh.delete(c.id)) store.set("fresh", [...fresh]);
-  refreshToday();
   logHistory(c, "watched");
+  const news = checkMastery(); if (news.length) toast(`Mastered: ${news.join(", ")} ✓`);
+  refreshToday();
 }
 
 // When a clip ends, glide to the next one (like Shorts' auto-scroll). The last clip loops instead.
@@ -901,8 +1195,55 @@ function advance(i) {
   const next = cardAt(i)?.nextElementSibling;
   if (!next || !next.dataset.i) { player?.seekTo(order[i].start, true); return; }
   advancedFrom = i;
-  $("#feed").scrollTo({ top: next.offsetTop, behavior: "smooth" });
-  setTimeout(() => { if (advancedFrom === i) advancedFrom = -1; }, 1500);
+  const go = () => {
+    $("#feed").scrollTo({ top: next.offsetTop, behavior: "smooth" });
+    setTimeout(() => { if (advancedFrom === i) advancedFrom = -1; }, 1500);
+  };
+  if (!quickCheck(i, go)) go();
+}
+
+// Ten seconds before a clip ends: what's next if you want to go deeper (tap it, or swipe right).
+// Not shown when that clip is the next card anyway.
+function tease(card, i) {
+  const t = deeperTarget(i);
+  if (!t?.clip || isSeen(t.clip) || order[i + 1]?.id === t.clip.id || card.querySelector(".tease")) return;
+  card.querySelector(".stage").insertAdjacentHTML("beforeend",
+    `<button class="tease"><small>${esc(t.label)} →</small><span>${esc(t.clip.hook)}</span></button>`);
+  card.querySelector(".tease").addEventListener("click", (e) => { e.stopPropagation(); goDeeper(i); });
+}
+
+// ---------- Quick check: every few clips you watch to the end, one question on it before the next.
+// "Not yet" puts it in tomorrow's recall; "Got it" brings it back in 3 days. Only for clips that ended on their own.
+const QC_EVERY = 3;
+let qcCount = store.get("qcCount", 0);
+function quickCheck(i, done) {
+  const c = order[i], card = cardAt(i);
+  if (!c?.quiz || !card || recall[c.id] || card.querySelector(".qc")) return false;
+  qcCount++; store.set("qcCount", qcCount);
+  if (qcCount % QC_EVERY) return false;
+  track("quick-check");
+  player?.pauseVideo?.();
+  card.insertAdjacentHTML("beforeend", `<div class="qc" role="dialog" aria-label="Quick check">
+    <p class="qc-k">${ICON.brain}Quick check</p>
+    <h3>${esc(c.quiz.q)}</h3>
+    <button class="btn qc-show">Show answer</button>
+    <div class="qc-a" hidden><p>${hiNums(c.quiz.a)}</p>
+      <div class="rq-grade"><button class="btn ghost" data-qc="0">Not yet</button><button class="btn" data-qc="1">Got it</button></div></div>
+    <button class="qc-skip">Skip</button></div>`);
+  const el = card.querySelector(".qc");
+  el.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const show = e.target.closest(".qc-show");
+    if (show) { show.hidden = true; el.querySelector(".qc-a").hidden = false; return; }
+    const g = e.target.closest("[data-qc]");
+    if (g) {
+      const knew = g.dataset.qc === "1";
+      recall[c.id] = { box: knew ? 1 : 0, due: Date.now() + DAYS[knew ? 1 : 0] * 864e5 }; store.set("recall", recall);
+      toast(logAnswer(c, knew) || (knew ? "Nice. It comes back in 3 days" : "It comes back in tomorrow's recall"));
+    }
+    if (g || e.target.closest(".qc-skip")) { el.remove(); done(); }
+  });
+  return true;
 }
 
 // ---------- drag the progress bar to scrub inside the clip
@@ -921,6 +1262,21 @@ document.addEventListener("pointermove", (e) => { if (scrub) scrubTo(e); });
 const endScrub = (e) => { if (scrub) { scrub.releasePointerCapture?.(e.pointerId); scrub = null; } };
 document.addEventListener("pointerup", endScrub); document.addEventListener("pointercancel", endScrub);
 
+// ---------- swipe right: go deeper on this clip (next step of its learning path, else more on its subject, else the whole talk)
+function deeperTarget(i) {
+  const c = order[i]; if (!c) return null;
+  const path = feedMode === "path" ? null : paths.find((x) => x.steps.includes(c.id));
+  const next = path && path.steps[path.steps.indexOf(c.id) + 1];
+  if (next) return { label: "Next step of the path", clip: clips.find((x) => x.id === next), go: () => openPath(path.id, next) };
+  const subj = c.subject ? clips.filter((x) => x.subject === c.subject && x.id !== c.id && clipOk(x))
+    .sort((a, b) => isSeen(a) - isSeen(b) || b.substance - a.substance) : [];
+  if (subj.length) return { label: `More on ${c.subject}`, clip: subj[0], go: () => moreAction("subject", cardAt(i)) };
+  const talk = clips.filter((x) => x.vid === c.vid && clipOk(x)).sort((a, b) => a.start - b.start);
+  if (feedMode !== "talk" && talk.length >= 2) return { label: "The whole talk", clip: talk.find((x) => x.start > c.start) || talk[0], go: () => moreAction("talk", cardAt(i)) };
+  return null;
+}
+function goDeeper(i) { const t = deeperTarget(i); if (t) { buzz(); track("deeper"); t.go(); } else toast("Nothing deeper on this one yet"); }
+
 // ---------- swipe left on a card: remove that video (all its clips) from the feed, with Undo
 let drag = null;
 $("#feed").addEventListener("touchstart", (e) => {
@@ -930,14 +1286,21 @@ $("#feed").addEventListener("touchstart", (e) => {
 $("#feed").addEventListener("touchmove", (e) => {
   if (!drag) return;
   const dx = e.touches[0].clientX - drag.x, dy = e.touches[0].clientY - drag.y;
-  if (drag.horiz === null && (Math.abs(dx) > 12 || Math.abs(dy) > 12)) drag.horiz = Math.abs(dx) > Math.abs(dy) * 1.3 && dx < 0;
+  if (drag.horiz === null && (Math.abs(dx) > 12 || Math.abs(dy) > 12)) {
+    drag.horiz = Math.abs(dx) > Math.abs(dy) * 1.3;
+    drag.dir = dx < 0 ? -1 : 1;
+    if (drag.horiz && drag.dir > 0) {   // right: only when there is somewhere deeper to go
+      drag.target = deeperTarget(+drag.card.dataset.i);
+      if (drag.target) $("#deeper-hint span").textContent = drag.target.label; else drag.horiz = false;
+    }
+  }
   if (!drag.horiz) return;
-  drag.dx = Math.min(0, dx);
+  drag.dx = drag.dir < 0 ? Math.min(0, dx) : Math.max(0, dx);
   drag.card.classList.remove("springback");
   drag.card.style.transform = `translateX(${drag.dx}px) rotate(${drag.dx / 45}deg)`;
-  drag.card.style.opacity = String(Math.max(0.35, 1 + drag.dx / (innerWidth * 1.4)));
-  const hint = $("#swipe-hint"), armed = drag.dx < -innerWidth * 0.28;
-  hint.style.opacity = String(Math.min(1, -drag.dx / (innerWidth * 0.2)));
+  drag.card.style.opacity = String(Math.max(0.35, 1 - Math.abs(drag.dx) / (innerWidth * 1.4)));
+  const hint = drag.dir < 0 ? $("#swipe-hint") : $("#deeper-hint"), armed = Math.abs(drag.dx) > innerWidth * 0.28;
+  hint.style.opacity = String(Math.min(1, Math.abs(drag.dx) / (innerWidth * 0.2)));
   if (armed !== hint.classList.contains("armed")) {
     hint.classList.toggle("armed", armed);
     if (armed) navigator.vibrate?.(12);   // a small tick at the point of no return (Android)
@@ -947,12 +1310,13 @@ $("#feed").addEventListener("touchend", () => {
   if (!drag) return;
   const d = drag; drag = null;
   if (!d.horiz) return;
-  const hint = $("#swipe-hint");
-  if (d.dx < -innerWidth * 0.28) removeVideo(d.card);
+  const hint = d.dir < 0 ? $("#swipe-hint") : $("#deeper-hint");
+  if (d.dir < 0 && d.dx < -innerWidth * 0.28) removeVideo(d.card);
   else {
     d.card.classList.add("springback"); d.card.style.transform = ""; d.card.style.opacity = "";
     hint.style.transition = "opacity .25s, transform .18s, color .18s"; hint.style.opacity = "0"; hint.classList.remove("armed");
     setTimeout(() => { d.card.classList.remove("springback"); hint.style.transition = ""; }, 400);
+    if (d.dir > 0 && d.dx > innerWidth * 0.28) { buzz(); track("deeper"); d.target.go(); }
   }
 });
 
@@ -1028,7 +1392,7 @@ function renderHistory() {
   const w = weekStats();
   $("#history").innerHTML = `
     <div class="stats-row"><p class="stats">This week: <b>${w.n}</b> clip${w.n === 1 ? "" : "s"} · <b>${w.min}</b> min</p>
-      <button class="pill-btn h-recall">${ICON.brain}Recall</button></div>
+      <span><button class="pill-btn h-week">${ICON.spark}Your week</button> <button class="pill-btn h-recall">${ICON.brain}Recall</button></span></div>
     <div class="h-tabs">
       <button data-tab="watched" aria-pressed="${historyTab === "watched"}">Watched · ${n("watched")}</button>
       <button data-tab="saved" aria-pressed="${historyTab === "saved"}">Saved · ${n("saved")}</button>
@@ -1048,7 +1412,7 @@ function renderHistory() {
           removed: "Swipe a clip left to remove its video. It shows up here so you can bring it back.",
           flagged: "" }[historyTab]}</p>`}
     ${historyTab === "watched" && list.length ? `<button class="btn ghost h-clear">Clear watch history</button>` : ""}
-    <div class="h-foot"><button class="h-link h-transfer">Move to another device</button><button class="h-link h-tips">Show tips</button><button class="h-link h-cc">Captions check</button></div>`;
+    <div class="h-foot"><button class="h-link h-transfer">Move to another device</button><button class="h-link h-tips">Show tips</button><button class="h-link h-cc">Captions check</button><button class="h-link h-taste">Reset what the feed learned</button>${COUNTER ? `<button class="h-link h-counts">Anonymous usage counts: ${countsOn() ? "on" : "off"}</button>` : ""}</div>`;
   if (historyTab === "saved" && list.length)
     $("#history .h-tabs").insertAdjacentHTML("afterend", `<div class="h-actions"><button class="btn play-saved">${ICON.play}Play saved · ${list.length}</button>
       <button class="btn ghost export-saved">Copy as notes</button></div>`);
@@ -1063,6 +1427,9 @@ $("#history").addEventListener("click", (e) => {
   const tab = e.target.closest("[data-tab]");
   if (tab) { historyTab = tab.dataset.tab; renderHistory(); return; }
   if (e.target.closest(".h-transfer")) { openTransfer(); return; }
+  if (e.target.closest(".h-taste")) { resetTaste(); return; }
+  if (e.target.closest(".h-counts")) { store.set("counts", !store.get("counts", true)); renderHistory(); return; }
+  if (e.target.closest(".h-week")) { closeHistory(false); openWeek(); return; }
   if (e.target.closest(".h-tips")) { closeHistory(false); showTips(); renderChips(); return; }
   if (e.target.closest(".h-cc")) { closeHistory(false); showCaptionReport(); renderChips(); return; }
   const item = e.target.closest(".h-item");
@@ -1115,7 +1482,7 @@ function setSaveButtons(c) {
     b.setAttribute("aria-pressed", on); b.innerHTML = `${on ? ICON.bookmarkOn : ICON.bookmark}<span>${on ? "Saved" : "Save"}</span>`;
   });
 }
-function save(c) { if (isSaved(c)) return; saved = [snapshot(c), ...saved]; store.set("saved", saved); setSaveButtons(c); }
+function save(c) { if (isSaved(c)) return; track("save"); saved = [snapshot(c), ...saved]; store.set("saved", saved); setSaveButtons(c); }
 function unsave(id) {
   const c = saved.find((s) => s.id === id); saved = saved.filter((s) => s.id !== id); store.set("saved", saved);
   if (c) setSaveButtons(c);
@@ -1126,9 +1493,42 @@ function toggleSave(c) {
 }
 
 // ---------- Share: a link that opens the feed on this exact clip
+async function clipImage(c) {
+  const W = 1080, H = 1350, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+  const g = cv.getContext("2d"), accent = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim();
+  const font = (w, px) => `${w} ${px}px system-ui, -apple-system, "Segoe UI", sans-serif`;
+  g.fillStyle = "#0b0b0c"; g.fillRect(0, 0, W, H);
+  const img = await new Promise((ok) => { const i = new Image(); i.crossOrigin = "anonymous"; i.onload = () => ok(i); i.onerror = () => ok(null);
+    i.src = `https://i.ytimg.com/vi/${c.vid}/hqdefault.jpg`; setTimeout(() => ok(null), 4000); });
+  let y = 90;
+  if (img) { const h = W * 9 / 16, sh = img.height * 0.75, sy = img.height * 0.125;   // hqdefault is 4:3 letterboxed
+    g.drawImage(img, 0, sy, img.width, sh, 0, 0, W, h); const gr = g.createLinearGradient(0, h - 220, 0, h);
+    gr.addColorStop(0, "rgba(11,11,12,0)"); gr.addColorStop(1, "#0b0b0c"); g.fillStyle = gr; g.fillRect(0, h - 220, W, 220); y = h + 40; }
+  const wrap = (text, px, w, max, lh, color) => {
+    g.font = font(w, px); g.fillStyle = color; let line = "", n = 0;
+    for (const wd of String(text).split(/\s+/)) {
+      if (line && g.measureText(line + wd).width > W - 160) { if (++n === max) { g.fillText(line.trim() + "…", 80, y); y += lh; return; } g.fillText(line, 80, y); y += lh; line = ""; }
+      line += wd + " ";
+    }
+    if (line) { g.fillText(line, 80, y); y += lh; }
+  };
+  g.fillStyle = accent; g.font = font(800, 30); g.fillText((topicName()[c.topic] || "").toUpperCase() + (c.level ? ` · ${LEVEL_NAME[c.level].toUpperCase()}` : ""), 80, y); y += 70;
+  wrap(c.hook, img ? 62 : 76, 800, 4, img ? 72 : 88, "#f4f4f2"); y += 10;
+  wrap(c.channel, 34, 600, 1, 60, "#9a9a96");
+  const point = c.points?.[0] || c.context || c.why;
+  if (point && y < H - 260) { y += 10; wrap(point, 36, 500, Math.max(1, Math.floor((H - 200 - y) / 50)), 50, "rgba(244,244,242,.8)"); }
+  g.fillStyle = accent; g.font = font(800, 34); g.fillText("SLOPLESS", 80, H - 80);
+  g.fillStyle = "#9a9a96"; g.font = font(600, 30); g.fillText(`${fmtTime(c.end - c.start)} clip · the best part of a long video`, 300, H - 80);
+  return new Promise((ok) => cv.toBlob(ok, "image/png"));
+}
 async function shareClip(c) {
   const url = `${location.origin}${location.pathname}?clip=${encodeURIComponent(c.id)}`;
+  track("share-clip");
   try {
+    if (navigator.share && navigator.canShare && matchMedia("(pointer: coarse)").matches) {
+      const blob = await clipImage(c).catch(() => null), file = blob && new File([blob], "slopless-clip.png", { type: "image/png" });
+      if (file && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], text: `${c.hook} (${c.channel}) ${url}` }); return; }
+    }
     if (navigator.share) { await navigator.share({ title: c.hook, text: `${c.hook} (${c.channel})`, url }); return; }
     await navigator.clipboard.writeText(url); toast("Link copied");
   } catch (e) {
@@ -1194,7 +1594,7 @@ function todaysFive() {
   if (fiveState?.day === today()) return fiveState.ids.map((id) => clips.find((c) => c.id === id)).filter(Boolean);
   const cap = selected.length === 1 ? 5 : 3, perTopic = {}, vids = new Set(), subs = new Set(), out = [];
   const pool = clips.filter((c) => available(c) && selected.includes(c.topic))
-    .sort((a, b) => isNew(b) - isNew(a) || b.substance - a.substance);
+    .sort((a, b) => isNew(b) - isNew(a) || rank(b) - rank(a));
   for (const c of pool) {
     if (out.length === 5) break;
     if (vids.has(c.vid) || subs.has(c.subject) || (perTopic[c.topic] || 0) >= cap) continue;
@@ -1220,8 +1620,146 @@ function refreshToday() {   // after a clip is seen: update the chip and the ban
   if (!historyOpen && !searchOpen) renderChips();
   if (feedMode === "today") {
     const left = fiveLeft(), s = $("#mode span");
+    if (!left && store.get("fiveDoneDay", "") !== dayKey()) { store.set("fiveDoneDay", dayKey()); track("five-done"); }
     if (s) s.textContent = left ? `Today's five · ${left} left` : `Today's five ✓`;
+    const end = $(".today-end"); if (end) { end.innerHTML = todayRecapHTML(); wireTail(); }
   }
+}
+
+// ---------- First screen: pick a few ideas that grab you. They seed the learning feed, so the first clip is a hit.
+function onboardChoices() {
+  const name = topicName(), perCh = {}, vids = new Set(), subs = new Set(), lanes = {};
+  const pool = clips.filter((c) => !c.more && c.subject).sort((a, b) =>
+    b.substance - a.substance || (a.level === "advanced") - (b.level === "advanced"));
+  for (const c of pool) (lanes[c.topic] ||= []).push(c);
+  const out = [], ids = Object.keys(lanes);
+  for (let k = 0; out.length < 12 && ids.some((id) => lanes[id].length); k++) {
+    const l = lanes[ids[k % ids.length]];
+    while (l.length) {
+      const c = l.shift();
+      if (vids.has(c.vid) || subs.has(c.subject) || (perCh[c.channel] || 0) >= 2) continue;
+      out.push(c); vids.add(c.vid); subs.add(c.subject); perCh[c.channel] = (perCh[c.channel] || 0) + 1; break;
+    }
+  }
+  return out.map((c) => ({ c, topic: name[c.topic] }));
+}
+function showOnboard() {
+  const list = onboardChoices(); if (list.length < 4) return false;
+  $("#tips").innerHTML = `<div class="tips-card onboard" role="dialog" aria-label="Pick what grabs you">
+    <h2>What grabs you?</h2><p class="stats">Tap a few. Your feed starts from them and keeps learning as you watch.</p>
+    <div class="ob-grid">${list.map(({ c, topic }) => `<button class="ob" data-id="${esc(c.id)}" aria-pressed="false">
+      <small>${esc(topic)} · ${esc(c.subject)}</small>${esc(c.hook)}</button>`).join("")}</div>
+    <button class="btn ob-go" disabled>Pick at least 2</button><button class="btn ghost ob-skip">Skip</button></div>`;
+  $("#tips").hidden = false;
+  return true;
+}
+function finishOnboard(ids) {
+  store.set("onboarded", true); track(ids.length ? "onboard-picked" : "onboard-skipped");
+  if (ids.length) { const at = Date.now(); picks = ids.map((id) => ({ id, at })); store.set("picks", picks); }
+  $("#tips").hidden = true;
+  renderFeed(); renderChips();
+  if (!store.get("tipsSeen", false)) setTimeout(showTips, 500);
+}
+
+// ---------- Streak sheet: the number, the last two weeks, and how it works
+function openStreak() {
+  const st = streak(), done = new Set(learnDays), due = recallQueue().length;
+  const noon = new Date(); noon.setHours(12, 0, 0, 0);
+  const days = Array.from({ length: 14 }, (_, k) => { const t = noon.getTime() - (13 - k) * 864e5; return { d: dayKey(t), w: new Date(t).toLocaleDateString(undefined, { weekday: "narrow" }) }; });
+  openSheet("streak", "Learning streak", `
+    <div class="streak-big">${ICON.bolt}<b>${st.n}</b><span>day${st.n === 1 ? "" : "s"}</span></div>
+    <div class="streak-days">${days.map((x) => `<i class="${done.has(x.d) ? "on" : ""}${x.d === dayKey() ? " today" : ""}"><span>${x.w}</span></i>`).join("")}</div>
+    <p class="stats">${st.today ? "Done for today ✓ Come back tomorrow." : "Answer one question today to keep it going."}
+      A day counts when you answer one Recall or Quick check question, right or wrong. One missed day a week is forgiven.</p>
+    ${!st.today ? (due ? `<button class="btn st-recall">${ICON.brain}Answer ${due === 1 ? "a question" : `${due} questions`}</button>`
+      : `<p class="h-empty">Nothing to answer yet: watch a clip to the end and its question shows up in Recall.</p>`) : ""}
+    <button class="btn ghost st-week">${ICON.spark}Your week</button>`);
+}
+
+// ---------- Your week: a recap of the last 7 days, shareable as an image
+function weekRecap() {
+  const since = Date.now() - 7 * 864e5, w = weekStats();
+  const watchedIds = history.filter((h) => h.kind === "watched" && h.at >= since).map((h) => h.id);
+  const savedIds = saved.filter((s) => (s.at || 0) >= since).map((s) => s.id);
+  const got = [...new Set([...savedIds, ...watchedIds])].map((id) => clips.find((c) => c.id === id)).filter(Boolean);
+  const subjCount = {};
+  for (const c of got) if (c.subject) subjCount[c.subject] = (subjCount[c.subject] || 0) + 1;
+  const subjects = Object.entries(subjCount).sort((a, b) => b[1] - a[1]).map(([k]) => k);
+  const qs = answers.filter((a) => a.at >= since);
+  const best = got.slice().sort((a, b) => savedIds.includes(b.id) - savedIds.includes(a.id) || b.substance - a.substance)[0] || null;
+  return { clips: w.n, min: w.min, subjects, asked: qs.length, right: qs.filter((a) => a.ok).length, streak: streak().n,
+           mastered: Object.entries(mastered).filter(([, t]) => t >= since).map(([k]) => k), best };
+}
+function openWeek() {
+  const r = weekRecap(); store.set("weekSeen", Date.now()); $("#week-pill").hidden = true;
+  openSheet("week", "Your week", `
+    <div class="wk-grid">
+      <div><b>${r.clips}</b><span>clips</span></div><div><b>${r.min}</b><span>minutes</span></div>
+      <div><b>${r.asked ? `${r.right}/${r.asked}` : "–"}</b><span>questions right</span></div><div><b>${ICON.bolt}${r.streak}</b><span>day streak</span></div>
+    </div>
+    ${r.subjects.length ? `<p class="m-label">Ideas you met · ${r.subjects.length}</p><div class="wk-subj">${r.subjects.slice(0, 12).map((x) => `<span>${esc(x)}</span>`).join("")}</div>` : `<p class="h-empty">Nothing watched in the last 7 days yet.</p>`}
+    ${r.mastered.length ? `<p class="m-label">Mastered this week</p><div class="wk-subj m">${r.mastered.map((x) => `<span>✓ ${esc(x)}</span>`).join("")}</div>` : ""}
+    ${r.best ? `<p class="m-label">Your best clip</p><ul class="h-list">${itemHTML(r.best)}</ul>` : ""}
+    ${r.clips ? `<button class="btn wk-share">${ICON.share}Share your week</button>` : ""}`);
+}
+async function shareWeek() {
+  track("share-week");
+  const r = weekRecap(), W = 1080, H = 1350, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+  const g = cv.getContext("2d"), accent = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#ffb547";
+  const font = (w, px) => `${w} ${px}px system-ui, -apple-system, "Segoe UI", sans-serif`;
+  g.fillStyle = "#0b0b0d"; g.fillRect(0, 0, W, H);
+  g.fillStyle = accent; g.font = font(800, 40); g.fillText("SLOPLESS · MY WEEK", 80, 130);
+  const stat = (x, y, big, small) => { g.fillStyle = "#fff"; g.font = font(800, 120); g.fillText(big, x, y); g.fillStyle = "#9a9aa2"; g.font = font(600, 36); g.fillText(small, x, y + 54); };
+  stat(80, 330, String(r.clips), "clips watched"); stat(580, 330, String(r.min), "minutes");
+  stat(80, 560, r.asked ? `${r.right}/${r.asked}` : "–", "questions right"); stat(580, 560, String(r.streak), "day streak");
+  g.fillStyle = accent; g.font = font(800, 34); g.fillText("IDEAS I MET", 80, 740);
+  g.fillStyle = "#fff"; g.font = font(700, 46);
+  r.subjects.slice(0, 5).forEach((x, k) => g.fillText(x.length > 34 ? x.slice(0, 33) + "…" : x, 80, 810 + k * 64));
+  if (r.best) {
+    g.fillStyle = accent; g.font = font(800, 34); g.fillText("BEST CLIP", 80, 1170);
+    g.fillStyle = "#fff"; g.font = font(600, 38); const words = r.best.hook.split(" "); let line = "", y = 1225;
+    for (const wd of words) { if (g.measureText(line + wd).width > W - 160) { g.fillText(line, 80, y); line = ""; y += 48; if (y > 1290) break; } line += wd + " "; }
+    if (y <= 1290) g.fillText(line, 80, y);
+  }
+  const blob = await new Promise((ok) => cv.toBlob(ok, "image/png"));
+  const file = new File([blob], "my-week-slopless.png", { type: "image/png" }), url = location.origin + location.pathname;
+  try {
+    if (navigator.canShare?.({ files: [file] })) { await navigator.share({ files: [file], text: `My week of learning on Slopless ${url}` }); return; }
+  } catch (e) { if (e?.name === "AbortError") return; }
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = file.name; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000); toast("Saved the image");
+}
+function updateWeekPill() {   // once a week, when there's a week worth looking at
+  const due = Date.now() - store.get("weekSeen", 0) > 6 * 864e5 && weekStats().n >= 3;
+  $("#week-pill").hidden = !due;
+  if (due) $("#week-pill").innerHTML = `${ICON.spark}Your week`;
+}
+
+// ---------- New clips since your last visit
+// ---------- Suggest a topic: opens a pre-filled GitHub issue; the weekly run lists open requests for the owner.
+function openSuggest() {
+  openSheet("suggest", "Suggest a topic", `
+    <p class="stats">What do you want to learn here? The best ones become topics, with clips picked the same way.</p>
+    <label class="sg-l">Topic<input id="sg-topic" maxlength="80" placeholder="e.g. Robotics, Negotiation, Climate tech"></label>
+    <label class="sg-l">What it should cover <span>(optional)</span><textarea id="sg-covers" rows="3" maxlength="600" placeholder="The questions you'd want answered"></textarea></label>
+    <label class="sg-l">Channels or talks you trust <span>(optional)</span><textarea id="sg-trust" rows="2" maxlength="400" placeholder="Names or links"></textarea></label>
+    <button class="btn sg-send">Send suggestion</button>
+    <p class="h-empty">It opens a GitHub issue with your suggestion filled in (a free GitHub account is needed to post it).</p>`);
+}
+function sendSuggest() {
+  const t = $("#sg-topic").value.trim(); if (!t) { $("#sg-topic").focus(); toast("Name the topic first"); return; }
+  const body = `**Topic:** ${t}\n\n**Should cover:** ${$("#sg-covers").value.trim() || "–"}\n\n**Channels or talks to trust:** ${$("#sg-trust").value.trim() || "–"}\n\n_Sent from the feed's Suggest a topic._`;
+  track("suggest-topic");
+  open(`https://github.com/shraw111/slopless/issues/new?title=${encodeURIComponent(`Topic request: ${t}`)}&body=${encodeURIComponent(body)}`, "_blank", "noopener");
+  closeSheet();
+}
+
+function openNew() {
+  if (historyOpen) closeHistory(false);
+  if (searchOpen) closeSearch(false);
+  if (sheetOpen) closeSheet(false);
+  const list = clips.filter((c) => isNew(c) && available(c)).sort((a, b) => b.substance - a.substance);
+  renderFeed(list, `New this week · ${list.length}`, "new"); renderChips();
 }
 
 // ---------- First-time tips: the gestures nobody would find on their own
@@ -1229,12 +1767,13 @@ function showTips() {
   const touch = matchMedia("(pointer: coarse)").matches;
   const rows = touch ? [
     ["↑", "Swipe up", "next clip"], ["←", "Swipe left", "remove this video from your feed"],
+    ["→", "Swipe right", "go deeper: the path's next step, or more on the same idea"], ["⏩", "Press and hold the video", "2× while you hold"],
     ["♥", "Double-tap the middle", "save the clip"], ["⏪", "Double-tap the sides", "back or forward 10 s, even past the cut"], ["⇔", "Drag the bottom line", "scrub the clip"], ["♪", "Tap the video", "sound on, or pause"],
     ["⤢", "Turn your phone sideways", "full screen"], ["▾", "More ▾ under a clip", "the whole talk in order, or more on the same idea"],
     ["▦", "Browse ▦", "learning paths, expert debates and every subject"], ["♫", "Headphones", "hear the clips read aloud, hands-free"],
   ] : [
     ["↑↓", "Arrow keys or J / K", "next and previous clip"], ["␣", "Space", "pause · M for sound"],
-    ["S", "S", "save the clip · X removes the video"], ["F", "F", "full screen"],
+    ["S", "S", "save the clip · X removes the video · D goes deeper"], ["F", "F", "full screen"],
     ["/", "/ · B · R · T · L", "search · browse · recall · today's five · listen"],
   ];
   $("#tips").innerHTML = `<div class="tips-card" role="dialog" aria-label="Quick tips"><h2>Quick tips</h2>
@@ -1249,6 +1788,16 @@ $("#tips").addEventListener("click", async (e) => {
     catch { toast("Select the text above and copy it"); }
     return;
   }
+  const ob = e.target.closest(".ob");
+  if (ob) {
+    ob.setAttribute("aria-pressed", ob.getAttribute("aria-pressed") !== "true");
+    const n = document.querySelectorAll('#tips .ob[aria-pressed="true"]').length, go = $("#tips .ob-go");
+    go.disabled = n < 2; go.textContent = n < 2 ? "Pick at least 2" : `Start watching · ${n}`;
+    return;
+  }
+  if (e.target.closest(".ob-go")) { finishOnboard([...document.querySelectorAll('#tips .ob[aria-pressed="true"]')].map((b) => b.dataset.id)); return; }
+  if (e.target.closest(".ob-skip")) { finishOnboard([]); return; }
+  if ($("#tips .onboard")) return;   // the picker only closes with its own buttons
   if (e.target.closest(".tips-ok") || e.target.id === "tips") hideTips();
 });
 
@@ -1277,7 +1826,7 @@ function afterSave(c) {
 }
 
 // ---------- Move to another device: one code or file with your history, saves, notes, recall progress, settings
-const TX_KEYS = ["seen", "skips", "removed", "history", "saved", "notes", "rate", "captions", "selected", "watchLog", "flags", "recall", "recallDay", "level", "listenRate", "listenPoints", "browseTab", "xhidden"];
+const TX_KEYS = ["seen", "skips", "removed", "history", "saved", "notes", "rate", "captions", "selected", "watchLog", "flags", "recall", "recallDay", "level", "listenRate", "listenPoints", "browseTab", "xhidden", "tasteSince", "tasteBase", "variety", "learnDays", "answers", "picks", "mastered", "onboarded", "weekSeen"];
 const b64 = (u8) => { let s = ""; for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000));
   return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); };
 const unb64 = (s) => { s = s.replace(/-/g, "+").replace(/_/g, "/"); while (s.length % 4) s += "=";
@@ -1307,6 +1856,11 @@ function mergeIn(d) {
   const byId = (a, b, key = (x) => x.id) => { const m = new Map(); for (const x of [...(b || []), ...(a || [])]) m.set(key(x), x); return [...m.values()]; };
   const maxMap = (a, b) => { const m = { ...a }; for (const [k, v] of Object.entries(b || {})) m[k] = Math.max(m[k] || 0, v); return m; };
   if (d.seen) store.set("seen", union(cur("seen", []), d.seen));
+  if (d.learnDays) store.set("learnDays", union(cur("learnDays", []), d.learnDays).sort());
+  if (d.answers) store.set("answers", byId(cur("answers", []), d.answers, (x) => x.id + x.at).sort((a, b) => b.at - a.at));
+  if (d.picks) store.set("picks", byId(cur("picks", []), d.picks));
+  if (d.mastered) store.set("mastered", { ...d.mastered, ...cur("mastered", {}) });
+  if (d.onboarded) store.set("onboarded", true);
   if (d.removed) store.set("removed", union(cur("removed", []), d.removed));
   if (d.saved) store.set("saved", byId(cur("saved", []), d.saved).sort((x, y) => y.at - x.at));
   if (d.history) store.set("history", byId(cur("history", []), d.history, (x) => x.kind + ":" + x.id).sort((x, y) => y.at - x.at).slice(0, 300));
@@ -1316,7 +1870,7 @@ function mergeIn(d) {
   if (d.flags) store.set("flags", { ...d.flags, ...cur("flags", {}) });
   if (d.recall) { const m = { ...cur("recall", {}) }; for (const [k, v] of Object.entries(d.recall)) if (!m[k] || (v.due || 0) > (m[k].due || 0)) m[k] = v; store.set("recall", m); }
   if (d.recallDay) store.set("recallDay", [cur("recallDay", ""), d.recallDay].sort().pop());
-  for (const k of ["rate", "captions", "selected", "level", "listenRate", "listenPoints", "browseTab"]) if (d[k] !== undefined) store.set(k, d[k]);
+  for (const k of ["rate", "captions", "selected", "level", "listenRate", "listenPoints", "browseTab", "variety"]) if (d[k] !== undefined) store.set(k, d[k]);
 }
 function openTransfer() {
   openSheet("transfer", "Move to another device", `<div class="tx">
@@ -1536,9 +2090,9 @@ function openBrowse(tab) {
   if (tab) { browseTab = tab; store.set("browseTab", tab); }
   sheetLists = {};
   const n = { paths: paths.length, debates: debates.length, posts: posts.length };
-  const tabs = `<div class="h-tabs b-tabs">${[["paths", "Paths"], ["debates", "Debates"], ["subjects", "Subjects"], ...(posts.length ? [["posts", "X posts"]] : [])].map(([k, nm]) =>
+  const tabs = `<div class="h-tabs b-tabs">${[["map", "Map"], ["paths", "Paths"], ["debates", "Debates"], ["subjects", "Subjects"], ...(posts.length ? [["posts", "X posts"]] : [])].map(([k, nm]) =>
     `<button data-btab="${k}" aria-pressed="${browseTab === k}">${nm}${n[k] ? ` · ${n[k]}` : ""}</button>`).join("")}</div>`;
-  openSheet("browse", "Browse", tabs + (browseTab === "paths" ? pathsHTML() : browseTab === "debates" ? debatesHTML() : browseTab === "posts" && posts.length ? postsHTML() : subjectsHTML()));
+  openSheet("browse", "Browse", tabs + (browseTab === "map" ? mapHTML() : browseTab === "paths" ? pathsHTML() : browseTab === "debates" ? debatesHTML() : browseTab === "posts" && posts.length ? postsHTML() : subjectsHTML()));
   if (browseTab === "posts" && posts.length) hydratePosts();
 }
 // ---------- X posts (text only, hand-picked). The post itself is X's own embed, loaded only when it scrolls into view;
@@ -1577,6 +2131,43 @@ function hydratePosts() {
   }, { root: $("#sheet"), rootMargin: "300px 0px" });
   cards.forEach((c) => io2.observe(c));
 }
+// ---------- Your map: every subject of each topic, what you've watched or saved in it, and where to start next
+function mapHTML() {
+  taste = tasteModel();
+  const savedIds = new Set(saved.map((s) => s.id)), name = topicName();
+  const head = `<div class="vt" role="group" aria-label="Variety"><span>Your feed</span>${Object.entries(VARIETY).map(([k, v]) =>
+    `<button data-variety="${k}" aria-pressed="${variety === k}">${v.name}</button>`).join("")}</div>
+    <p class="stats">${esc(VARIETY[variety].hint)}</p>`;
+  const pathsDone = paths.filter((x) => x.steps.every((id) => { const c = clips.find((k) => k.id === id); return !c || isSeen(c); })).length;
+  const pathLine = paths.length ? `<p class="stats">Learning paths finished: <b>${pathsDone}</b> of ${paths.length}</p>` : "";
+  return head + pathLine + topics.map((tp) => {
+    const groups = new Map();
+    for (const c of clips) if (c.topic === tp.id && clipOk(c)) { const g = c.subject || "other"; if (!groups.has(g)) groups.set(g, []); groups.get(g).push(c); }
+    const rows = [...groups].map(([g, list]) => ({ g, list: list.sort((a, b) => b.substance - a.substance),
+      seen: list.filter(isSeen).length, saves: list.filter((c) => savedIds.has(c.id)).length,
+      intro: list.some((c) => c.level === "intro"), best: Math.max(...list.map((c) => c.substance)), m: isMastered(g) }));
+    const nm = rows.filter((r) => r.m).length;
+    const done = rows.filter((r) => r.seen || r.saves), fresh = rows.filter((r) => !r.seen && !r.saves)
+      .sort((a, b) => b.intro - a.intro || b.best - a.best || b.list.length - a.list.length);
+    done.sort((a, b) => b.m - a.m || b.saves - a.saves || b.seen - a.seen);
+    const row = (r, cls = "") => {
+      const key = `map::${tp.id}::${r.g}`; sheetLists[key] = r.list;
+      const dots = r.list.map((c) => `<i class="${savedIds.has(c.id) ? "sv" : isSeen(c) ? "sn" : ""}"></i>`).join("");
+      const qs = r.list.filter((c) => c.quiz), right = qs.filter((c) => (recall[c.id]?.box || 0) >= 1).length;
+      const info = r.m ? "Mastered ✓" : r.seen ? `${r.seen} of ${r.list.length} watched${qs.length ? ` · ${right} of ${qs.length} questions right` : ""}${r.saves ? ` · ${r.saves} saved` : ""}`
+        : `${r.list.length} clip${r.list.length === 1 ? "" : "s"}${r.intro ? " · has intro" : ""}`;
+      return `<button class="m-row play-list ${cls}${r.m ? " mastered" : ""}" data-list="${esc(key)}"><span>${esc(r.g)}</span><em class="dots">${dots}</em>
+        <small>${info}</small></button>`;
+    };
+    return `<h3 class="b-topic">${esc(name[tp.id])}</h3>
+      <p class="stats">Mastered <b>${nm}</b> of ${rows.length} subjects · explored ${done.length}</p>
+      <div class="m-bar"><i style="width:${(done.length / rows.length) * 100}%"></i><b style="width:${(nm / rows.length) * 100}%"></b></div>
+      ${fresh[0] ? `<p class="m-label">Start here next</p>${row(fresh[0], "start")}` : ""}
+      ${done.length ? `<p class="m-label">Yours so far</p>${done.map((r) => row(r)).join("")}` : ""}
+      ${fresh.length > 1 ? `<p class="m-label">Not explored yet</p>${fresh.slice(1).map((r) => row(r)).join("")}` : ""}`;
+  }).join("") + `<button class="btn ghost sg-open">Suggest a topic</button>`;
+}
+
 function subjectsHTML() {
   const name = topicName();
   return topics.map((t) => {
@@ -1752,6 +2343,7 @@ function gradeRecall(knew) {
   r.box = knew ? Math.min(r.box + 1, DAYS.length - 1) : 0;
   r.due = Date.now() + DAYS[knew ? r.box : 0] * 864e5;
   recall[c.id] = r; store.set("recall", recall);
+  const msg = logAnswer(c, knew); if (msg) toast(msg);
   rqi++; showQuestion();
 }
 function updateRecallPill() {
@@ -1760,15 +2352,23 @@ function updateRecallPill() {
   if (due) $("#recall-pill").innerHTML = `${ICON.brain}Recall · ${recallQueue().length}`;
 }
 $("#recall-pill").addEventListener("click", openRecall);
+$("#week-pill").addEventListener("click", openWeek);
 
 $("#sheet").addEventListener("click", (e) => {
   if (e.target.closest(".sheet-x") || e.target.closest(".sheet-close")) { closeSheet(); return; }
+  if (e.target.closest(".st-recall")) { openRecall(); return; }
+  if (e.target.closest(".sg-send")) { sendSuggest(); return; }
+  if (e.target.closest(".sg-open")) { openSuggest(); return; }
+  if (e.target.closest(".st-week")) { openWeek(); return; }
+  if (e.target.closest(".wk-share")) { shareWeek(); return; }
   if (e.target.closest(".tx-copy")) { txCopy(); return; }
   if (e.target.closest(".tx-save")) { txSaveFile(); return; }
   if (e.target.closest(".tx-import")) { txImport($("#tx-in").value); return; }
   if (e.target.closest(".listen")) { listenClick(e); return; }
   const xh = e.target.closest(".xhide"); if (xh) { xHidden.add(xh.dataset.xid); store.set("xhidden", [...xHidden]); posts = posts.filter((x) => !xHidden.has(x.id)); toast("Hidden"); openBrowse(posts.length ? "posts" : "paths"); return; }
   const bt = e.target.closest("[data-btab]"); if (bt) { openBrowse(bt.dataset.btab); return; }
+  const vb = e.target.closest("[data-variety]");
+  if (vb) { variety = vb.dataset.variety; store.set("variety", variety); openBrowse("map"); if (!feedMode) renderFeed(); return; }
   const pg = e.target.closest(".path-go"); if (pg) { openPath(pg.dataset.path); return; }
   const pls = e.target.closest(".path-listen"); if (pls) { listenPath(pls.dataset.path); return; }
   const dg = e.target.closest(".debate-go"); if (dg) { openDebate(dg.dataset.debate); return; }
@@ -1813,6 +2413,28 @@ $("#search").addEventListener("click", (e) => {
   closeSearch(); playFirst({ id: item.dataset.id });
 });
 
+// ---------- press and hold the video: 2× while held, back to your speed on release
+let hold = null, holdUsed = false;
+$("#feed").addEventListener("pointerdown", (e) => {
+  const tap = e.target.closest(".tap"); if (!tap || !player || !activeCard?.contains(tap) || e.button > 0) return;
+  const p = player, stage = tap.closest(".stage");
+  hold = { x: e.clientX, y: e.clientY, p, stage, on: false };
+  hold.timer = setTimeout(() => {
+    if (!hold || p.getPlayerState?.() !== YT.PlayerState.PLAYING) return;
+    hold.on = holdUsed = true; p.setPlaybackRate?.(2); stage.classList.add("fast"); buzz(8);
+  }, 450);
+});
+const endHold = () => {
+  if (!hold) return;
+  clearTimeout(hold.timer);
+  if (hold.on) { hold.p.setPlaybackRate?.(rate); hold.stage.classList.remove("fast"); }
+  hold = null;
+};
+$("#feed").addEventListener("pointermove", (e) => { if (hold && !hold.on && Math.hypot(e.clientX - hold.x, e.clientY - hold.y) > 10) endHold(); });
+for (const ev of ["pointerup", "pointercancel"]) addEventListener(ev, endHold);
+$("#feed").addEventListener("touchmove", () => { if (hold && !hold.on) endHold(); }, { passive: true });
+$("#feed").addEventListener("contextmenu", (e) => { if (e.target.closest(".tap")) e.preventDefault(); });
+
 let lastTap = 0, tapTimer = null;
 $("#feed").addEventListener("click", (e) => {
   const card = e.target.closest(".card[data-i]"), c = card && order[+card.dataset.i];
@@ -1832,6 +2454,7 @@ $("#feed").addEventListener("click", (e) => {
     return;
   }
   const tap = e.target.closest(".tap"); if (!tap || !player || !activeCard?.contains(tap)) return;
+  if (holdUsed) { holdUsed = false; return; }   // the click that ends a press-and-hold does nothing else
   const stage = tap.closest(".stage"), now = Date.now();
   if (now - lastTap < 300) {   // double-tap: left third back 10 s, right third forward 10 s, middle saves (heart)
     clearTimeout(tapTimer); lastTap = 0;
@@ -1880,6 +2503,7 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "ArrowUp" || e.key === "k") { e.preventDefault(); feed.scrollBy({ top: -innerHeight, behavior: "smooth" }); }
   if (e.key === " " || e.key === "m") { e.preventDefault(); activeCard?.querySelector(".tap").click(); }
   if (e.key === "x" && activeCard) removeVideo(activeCard);
+  if (e.key === "d" && activeCard) goDeeper(activeIdx);
   if (e.key === "s" && activeCard) toggleSave(order[activeIdx]);
 });
 

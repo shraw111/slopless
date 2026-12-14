@@ -41,6 +41,33 @@ Claude will show you the search queries it wrote before spending API quota, then
   Sonnet pass checks each side against the words actually spoken in its clips and drops anything it can't back.
   Browse → Debates.
 - **Listen:** the browser's built-in voice reads each clip's summary aloud. Nothing is sent anywhere.
+- **Learning feed:** the order adapts to what you save, watch past halfway, skip and remove, worked out on the device
+  from your own Saved and History (nothing is sent anywhere). Each card says why it's there. One card in 7 is
+  something outside your usual; Browse → Map sets that to Focused (1 in 15), Balanced or Explore (1 in 4), shows
+  which subjects you've explored and suggests where to start next. History → "Reset what the feed learned".
+- **Go deeper:** swipe right (or D) for the next step of the clip's learning path, else more on its subject, else the
+  whole talk. Press and hold the video for 2×.
+- **Quick check:** every third clip you watch to the end asks its recall question; "Not yet" puts it in tomorrow's recall.
+- **The daily loop:** a first screen where you pick ideas that grab you (they seed the learning feed); a learning
+  streak (⚡ chip) that counts days you answer one Recall or Quick check question, with one missed day a week
+  forgiven; subjects become **Mastered** when you've watched every clip and got each question right (Browse → Map
+  shows progress per topic and paths finished); a "Next: …" teaser 10 s before a clip ends; Today's five ends on a
+  recap card; **Your week** (History, or a pill once a week) is a 7-day recap you can share as an image; a **New**
+  chip and a one-time note when the weekly refresh adds clips. Everything stays on the device. No streak-loss
+  notifications, and Today's five still ends with "no need to scroll forever".
+- **Read and Discuss:** the paper, code or docs a clip draws on (picked by Haiku from the video description) and, for
+  clips Hacker News recommends, one real HN comment about the video (via HackerTube).
+
+- **Share a clip:** on phones, Share sends an image card of the clip (thumbnail, hook, channel, key point) with the link.
+- **Suggest a topic:** Browse → Map or the end of the feed opens a pre-filled GitHub issue; the weekly run lists them.
+
+## Anonymous usage counts (off until you turn them on)
+
+The feed sends nothing anywhere by default. To see which features get used, create a free site on
+[GoatCounter](https://www.goatcounter.com) (no cookies, no personal data) and set `COUNTER` near the top of the
+script in `index.html` to `https://<your-code>.goatcounter.com/count`. It then counts only event names (a visit day,
+Today's five finished, a quick check shown, a streak day, a save, a share, a go-deeper swipe, a topic suggestion),
+never which clips or answers. Browsers with Do Not Track are skipped, and History has an on/off switch.
 
 ## Get real transcripts (run on your own computer)
 
