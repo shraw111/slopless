@@ -48,6 +48,13 @@ Claude will show you the search queries it wrote before spending API quota, then
 - **Go deeper:** swipe right (or D) for the next step of the clip's learning path, else more on its subject, else the
   whole talk. Press and hold the video for 2×.
 - **Quick check:** every third clip you watch to the end asks its recall question; "Not yet" puts it in tomorrow's recall.
+- **The daily loop:** a first screen where you pick ideas that grab you (they seed the learning feed); a learning
+  streak (⚡ chip) that counts days you answer one Recall or Quick check question, with one missed day a week
+  forgiven; subjects become **Mastered** when you've watched every clip and got each question right (Browse → Map
+  shows progress per topic and paths finished); a "Next: …" teaser 10 s before a clip ends; Today's five ends on a
+  recap card; **Your week** (History, or a pill once a week) is a 7-day recap you can share as an image; a **New**
+  chip and a one-time note when the weekly refresh adds clips. Everything stays on the device. No streak-loss
+  notifications, and Today's five still ends with "no need to scroll forever".
 - **Read and Discuss:** the paper, code or docs a clip draws on (picked by Haiku from the video description) and, for
   clips Hacker News recommends, one real HN comment about the video (via HackerTube).
 
