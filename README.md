@@ -41,6 +41,15 @@ Claude will show you the search queries it wrote before spending API quota, then
   Sonnet pass checks each side against the words actually spoken in its clips and drops anything it can't back.
   Browse → Debates.
 - **Listen:** the browser's built-in voice reads each clip's summary aloud. Nothing is sent anywhere.
+- **Learning feed:** the order adapts to what you save, watch past halfway, skip and remove, worked out on the device
+  from your own Saved and History (nothing is sent anywhere). Each card says why it's there. One card in 7 is
+  something outside your usual; Browse → Map sets that to Focused (1 in 15), Balanced or Explore (1 in 4), shows
+  which subjects you've explored and suggests where to start next. History → "Reset what the feed learned".
+- **Go deeper:** swipe right (or D) for the next step of the clip's learning path, else more on its subject, else the
+  whole talk. Press and hold the video for 2×.
+- **Quick check:** every third clip you watch to the end asks its recall question; "Not yet" puts it in tomorrow's recall.
+- **Read and Discuss:** the paper, code or docs a clip draws on (picked by Haiku from the video description) and, for
+  clips Hacker News recommends, one real HN comment about the video (via HackerTube).
 
 ## Get real transcripts (run on your own computer)
 

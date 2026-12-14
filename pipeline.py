@@ -16,6 +16,8 @@ See CLAUDE.md for the full run order.
   python pipeline.py score-prep [--topic T] [--limit N]
   python pipeline.py score-apply
   python pipeline.py subjects-prep / subjects-apply   # Haiku merges near-identical clip subjects
+  python pipeline.py reads-prep / reads-apply   # Haiku picks the paper/code a clip draws on, from the description
+  python pipeline.py hn-links                 # one real HN comment per HackerTube video ("Discuss" on the card)
   python pipeline.py select [--preview]       # write clips.json + topics.json for the feed
 """
 import argparse, datetime as dt, gzip, html, json, math, os, re, sys, zipfile
@@ -858,6 +860,120 @@ def cmd_quiz_apply(args):
     print(f"applied {n} recall questions")
 
 
+# ---------------------------------------------------------------- 3d. Read + Discuss on the card
+# Links that are never "read more": social profiles, other videos, shops, sponsors, link shorteners, podcast apps.
+JUNK_HOSTS = re.compile(r"(^|\.)(youtube\.com|youtu\.be|twitter\.com|x\.com|instagram\.com|facebook\.com|tiktok\.com|"
+                        r"linkedin\.com|threads\.net|bsky\.app|patreon\.com|discord\.(gg|com)|spotify\.com|apple\.com|"
+                        r"bit\.ly|tinyurl\.com|amzn\.to|amazon\.[a-z.]+|geni\.us|linktr\.ee|ko-fi\.com|buymeacoffee\.com|"
+                        r"gumroad\.com|substack\.com/subscribe|eepurl\.com|forms\.gle|calendly\.com|t\.me|twitch\.tv)$")
+URL_RE = re.compile(r"https?://[^\s<>\")\]]+")
+
+
+def description_links(desc):
+    """[(url, the description line it sits on)] for links that could be a source to read, in order, deduped."""
+    out, seen = [], set()
+    for line in (desc or "").splitlines():
+        for u in URL_RE.findall(line):
+            u = u.rstrip(".,;:!?'")
+            host = re.sub(r"^www\.", "", u.split("/")[2].lower()) if u.count("/") >= 2 else ""
+            if not host or JUNK_HOSTS.search(host) or u in seen:
+                continue
+            seen.add(u)
+            out.append({"url": u, "line": URL_RE.sub("<link>", line).strip()[:200]})
+    return out[:30]
+
+
+def cmd_reads_prep(args):
+    """Published clips whose video description has candidate links and that have no `reads` yet
+    -> data/work/reads/batch_NNN.in.json (prompt: prompts/reads.md)."""
+    cache = load_cache()
+    out = WORK / "reads"
+    out.mkdir(parents=True, exist_ok=True)
+    for f in out.glob("*.json"):
+        f.unlink()
+    published = {k["id"] for k in public_clips()}
+    items = []
+    for v in cache.values():
+        if not v.get("result"):
+            continue
+        links = description_links(v.get("description"))
+        for c in result_clips(v["result"]):
+            cid = clip_id(v["vid"], c)
+            if cid not in published or "reads" in c:
+                continue
+            if not links:
+                c["reads"] = []   # nothing to pick from: don't ask again
+                continue
+            items.append({"id": cid, "video_title": v["title"], "channel": v["channel"], "hook": c["hook"],
+                          "summary": c.get("summary") or c.get("why", ""), "points": c.get("points", []),
+                          "subject": c.get("subject", ""), "links": links})
+    save_cache(cache)
+    for i in range(0, len(items), 20):
+        jsave(out / f"batch_{i // 20:03d}.in.json", {"clips": items[i:i + 20]})
+    print(f"{len(items)} clips to pick reads for in {math.ceil(len(items) / 20)} batches -> {out} (prompt: prompts/reads.md)")
+
+
+def cmd_reads_apply(args):
+    cache = load_cache()
+    by_id, links_of = {}, {}
+    for v in cache.values():
+        if v.get("result"):
+            ok = {x["url"] for x in description_links(v.get("description"))}
+            for c in result_clips(v["result"]):
+                by_id[clip_id(v["vid"], c)] = c
+                links_of[clip_id(v["vid"], c)] = ok
+    n = picked = 0
+    models = set()
+    for f in sorted((WORK / "reads").glob("*.out.json")):
+        d = json.loads(f.read_text())
+        models.add(d.get("model", "?"))
+        for cid, reads in d["reads"].items():
+            if cid not in by_id:
+                continue
+            keep = [{"url": r["url"], "label": r["label"].strip()[:70], "kind": r.get("kind", "article")}
+                    for r in (reads or []) if r.get("url") in links_of[cid] and r.get("label")
+                    and r.get("kind", "article") in ("paper", "code", "article", "docs")][:2]
+            by_id[cid]["reads"] = keep   # a link must be copied exactly from the description
+            n += 1
+            picked += bool(keep)
+    save_cache(cache)
+    print(f"applied reads to {n} clips ({picked} with at least one link); models: {', '.join(sorted(models))}")
+
+
+STANCE_RANK = {"strong_rec": 0, "rec": 1, "reference": 2}
+
+
+def cmd_hn_links(args):
+    """For every cached video HackerTube matched: the best HN comment about it (strong recommendation first,
+    among comments whose quote says something, newest), from mentions.jsonl. Shown on the card as "HN “quote”" linking the comment.
+    HackerTube data is ODC-By: the feed credits HackerTube."""
+    cache = load_cache()
+    want = {vid for vid, v in cache.items() if v.get("hn")}
+    if not want:
+        print("no HackerTube videos in the cache")
+        return
+    hackertube()   # downloads and unzips the export if it isn't here yet
+    best = {}
+    for line in (HT_DIR / "hackertube-data" / "mentions.jsonl").open():
+        m = json.loads(line)
+        if m["vid"] not in want or m.get("stance") not in STANCE_RANK:
+            continue
+        quote = (m.get("quote") or "").strip()
+        good = 45 <= len(quote) <= 220   # a quote that says something, short enough for one line
+        key = (not good, STANCE_RANK[m["stance"]], not quote, -int(m["month"].replace("-", "")))
+        if m["vid"] not in best or key < best[m["vid"]][0]:
+            best[m["vid"]] = (key, m)
+    n = 0
+    for vid, (_, m) in best.items():
+        quote = (m.get("quote") or "").strip()
+        if len(quote) > 160:
+            quote = quote[:157].rsplit(" ", 1)[0] + "…"
+        cache[vid]["hn_discuss"] = {"url": m["hn_url"], "quote": quote, "month": m["month"]}
+        n += 1
+    save_cache(cache)
+    print(f"{n} of {len(want)} HackerTube videos got an HN comment link")
+
+
 # ---------------------------------------------------------------- 3e. levels, paths, debates
 LEVELS = ("intro", "intermediate", "advanced")
 
@@ -1044,6 +1160,8 @@ def cmd_select(args):
                     **({"context": r["context"]} if r.get("context") else {}),
                     **({"quiz": r["quiz"]} if r.get("quiz") else {}),
                     **({"level": r["level"]} if r.get("level") else {}),
+                    **({"reads": r["reads"]} if r.get("reads") else {}),
+                    **({"discuss": {k: v["hn_discuss"][k] for k in ("url", "quote")}} if v.get("hn_discuss") else {}),
                     **({"short": True} if v.get("short") else {}),
                     **({"more": True} if more else {})}
 
@@ -1258,7 +1376,8 @@ def main():
                      ("quiz-apply", cmd_quiz_apply), ("levels-prep", cmd_levels_prep),
                      ("levels-apply", cmd_levels_apply), ("paths-prep", cmd_paths_prep), ("paths-apply", cmd_paths_apply),
                      ("debates-prep", cmd_debates_prep), ("debates-check-prep", cmd_debates_check_prep),
-                     ("debates-apply", cmd_debates_apply), ("select", cmd_select)]:
+                     ("debates-apply", cmd_debates_apply), ("reads-prep", cmd_reads_prep), ("reads-apply", cmd_reads_apply),
+                     ("hn-links", cmd_hn_links), ("select", cmd_select)]:
         p = sub.add_parser(name)
         p.add_argument("--topic")
         p.add_argument("--limit", type=int, default=0)

@@ -25,7 +25,11 @@
    "a": "Subtracting a no-hat photo's embedding from a hat photo's gives a vector whose closest text match is 'hat', then 'cap' and 'helmet'.",
    "q": "What did the CLIP experiment show about vector differences between image embeddings?"
   },
-  "level": "intermediate"
+  "level": "intermediate",
+  "discuss": {
+   "url": "https://news.ycombinator.com/item?id=45151962",
+   "quote": "Breakthrough in image generation speed literally came from applying better differential equations for diffusion"
+  }
  },
  {
   "id": "iv-5mZ_9CPY-1138",
@@ -53,7 +57,11 @@
    "a": "Without noise, samples collapse toward the average of the data; averages of many images look blurry, reducing sample diversity.",
    "q": "Why does removing noise during diffusion sampling produce blurry images?"
   },
-  "level": "advanced"
+  "level": "advanced",
+  "discuss": {
+   "url": "https://news.ycombinator.com/item?id=45151962",
+   "quote": "Breakthrough in image generation speed literally came from applying better differential equations for diffusion"
+  }
  },
  {
   "id": "iv-5mZ_9CPY-1862",
@@ -81,7 +89,11 @@
    "a": "It subtracts the unconditioned direction from the class-conditioned one, then amplifies that difference by alpha to pull samples toward the target class.",
    "q": "How does classifier-free guidance use the conditioned and unconditioned directions?"
   },
-  "level": "advanced"
+  "level": "advanced",
+  "discuss": {
+   "url": "https://news.ycombinator.com/item?id=45151962",
+   "quote": "Breakthrough in image generation speed literally came from applying better differential equations for diffusion"
+  }
  },
  {
   "id": "LCEmiRjPEtQ-160",
@@ -109,7 +121,11 @@
    "a": "Software 3.0 means programming LLMs through English prompts, while Software 1.0 is code and 2.0 is neural network weights.",
    "q": "How does Karpathy define Software 3.0 in the age of LLMs?"
   },
-  "level": "intro"
+  "level": "intro",
+  "discuss": {
+   "url": "https://news.ycombinator.com/item?id=44942098",
+   "quote": "I enjoyed Andrej Karpathy's talk about software in the era of AI."
+  }
  },
  {
   "id": "LCEmiRjPEtQ-962",
@@ -137,7 +153,11 @@
    "a": "LLMs have no native way to consolidate knowledge over time, so the context window serves as working memory.",
    "q": "Why does Karpathy say LLM context windows act as working memory?"
   },
-  "level": "intro"
+  "level": "intro",
+  "discuss": {
+   "url": "https://news.ycombinator.com/item?id=44942098",
+   "quote": "I enjoyed Andrej Karpathy's talk about software in the era of AI."
+  }
  },
  {
   "id": "LCEmiRjPEtQ-1334",
@@ -165,7 +185,11 @@
    "a": "Humans must verify AI output, so the loop must be fast; huge diffs are hard to audit for bugs, and AI overreacts.",
    "q": "Why does Karpathy say AI-generated diffs must be kept on a leash?"
   },
-  "level": "intermediate"
+  "level": "intermediate",
+  "discuss": {
+   "url": "https://news.ycombinator.com/item?id=44942098",
+   "quote": "I enjoyed Andrej Karpathy's talk about software in the era of AI."
+  }
  },
  {
   "id": "IkdziSLYzHw-717",
@@ -193,7 +217,11 @@
    "a": "Semantic features, including generation levels, learned by predicting the next word and backpropagating the error, much like written rules.",
    "q": "What did Hinton's 1985 word model's feature neurons learn to represent?"
   },
-  "level": "advanced"
+  "level": "advanced",
+  "discuss": {
+   "url": "https://news.ycombinator.com/item?id=45805599",
+   "quote": "Geoffrey Hinton's recent lecture at the Royal Institute[1] is a fascinating watch."
+  }
  },
  {
   "id": "IkdziSLYzHw-1986",
@@ -221,7 +249,11 @@
    "a": "Identical copies learn different data then average their weight changes; analog hardware cannot do this; digital models are immortal but power-hungry.",
    "q": "Why can digital models share knowledge so much faster than people?"
   },
-  "level": "intermediate"
+  "level": "intermediate",
+  "discuss": {
+   "url": "https://news.ycombinator.com/item?id=45805599",
+   "quote": "Geoffrey Hinton's recent lecture at the Royal Institute[1] is a fascinating watch."
+  }
  },
  {
   "id": "qvNCVYkHKfg-2301",
@@ -249,7 +281,11 @@
    "a": "A four-year-old's visual and touch input roughly matches the largest LLM's training data, and reading 30 trillion tokens would take 400,000 years.",
    "q": "Why does LeCun argue text alone is too thin to reach human-level AI?"
   },
-  "level": "intro"
+  "level": "intro",
+  "discuss": {
+   "url": "https://news.ycombinator.com/item?id=47646726",
+   "quote": "this video probably contains the answers to your questions if you are open minded about it"
+  }
  },
  {
   "id": "qvNCVYkHKfg-2942",
@@ -277,7 +313,11 @@
    "a": "JEPA predicts the clean image's representation from a corrupted one's; keeping as much input information in representations is the hard part.",
    "q": "What does JEPA predict instead of reconstructing pixels, and why is it hard?"
   },
-  "level": "advanced"
+  "level": "advanced",
+  "discuss": {
+   "url": "https://news.ycombinator.com/item?id=47646726",
+   "quote": "this video probably contains the answers to your questions if you are open minded about it"
+  }
  },
  {
   "id": "KJtZARuO3JY-1213",
@@ -529,7 +569,11 @@
    "a": "Chain of thought only adds tokens and computation, while real reasoning searches solutions checked against constraints, which LLMs lack natively.",
    "q": "Why does LeCun say chain of thought is not real reasoning?"
   },
-  "level": "intermediate"
+  "level": "intermediate",
+  "discuss": {
+   "url": "https://news.ycombinator.com/item?id=47646726",
+   "quote": "this video probably contains the answers to your questions if you are open minded about it"
+  }
  },
  {
   "id": "qvNCVYkHKfg-2850",
@@ -557,7 +601,11 @@
    "a": "Text has about 100,000 manageable tokens, while video lives in high-dimensional continuous space where distributions are intractable.",
    "q": "Why has self-supervised generative learning worked for text but not video?"
   },
-  "level": "intermediate"
+  "level": "intermediate",
+  "discuss": {
+   "url": "https://news.ycombinator.com/item?id=47646726",
+   "quote": "this video probably contains the answers to your questions if you are open minded about it"
+  }
  },
  {
   "id": "EWvNQjAaOHw-4024",
@@ -809,7 +857,11 @@
    "a": "Much of his work produces code with no existing pattern, so the agent must combine smaller known patterns with guidance.",
    "q": "Why does Gjengset need constant agent guidance on his work?"
   },
-  "level": "intermediate"
+  "level": "intermediate",
+  "discuss": {
+   "url": "https://news.ycombinator.com/item?id=46673721",
+   "quote": "I found this one and sat down and watched the whole three hours."
+  }
  },
  {
   "id": "EL7Au1tzNxE-6397",
@@ -837,7 +889,11 @@
    "a": "No: a non-programmer would not attempt it, and a programmer lacking deep knowledge likely could not either.",
    "q": "Could a non-expert vibe-code this Rust change, according to Gjengset?"
   },
-  "level": "advanced"
+  "level": "advanced",
+  "discuss": {
+   "url": "https://news.ycombinator.com/item?id=46673721",
+   "quote": "I found this one and sat down and watched the whole three hours."
+  }
  },
  {
   "id": "EL7Au1tzNxE-8907",
@@ -865,7 +921,11 @@
    "a": "Not faster, but not much slower; two of four features took about two and a half hours, and the agent wrote useful tests.",
    "q": "How did agentic coding's speed compare to doing the work himself?"
   },
-  "level": "intermediate"
+  "level": "intermediate",
+  "discuss": {
+   "url": "https://news.ycombinator.com/item?id=46673721",
+   "quote": "I found this one and sat down and watched the whole three hours."
+  }
  },
  {
   "id": "EL7Au1tzNxE-9515",
@@ -893,7 +953,11 @@
    "a": "Gjengset is unsure. In his session the agent picked workable patterns rather than better ones, and he had to direct it.",
    "q": "Does agentic coding help engineers learn good patterns or just accept the first working one?"
   },
-  "level": "intermediate"
+  "level": "intermediate",
+  "discuss": {
+   "url": "https://news.ycombinator.com/item?id=46673721",
+   "quote": "I found this one and sat down and watched the whole three hours."
+  }
  },
  {
   "id": "EL7Au1tzNxE-9955",
@@ -921,7 +985,11 @@
    "a": "Lifecycle costs must be weighed against the value added; he hoped to hand off larger tasks, but still needed frequent prompts.",
    "q": "What hidden costs does Gjengset say agentic coding carries?"
   },
-  "level": "intermediate"
+  "level": "intermediate",
+  "discuss": {
+   "url": "https://news.ycombinator.com/item?id=46673721",
+   "quote": "I found this one and sat down and watched the whole three hours."
+  }
  },
  {
   "id": "-QFHIoCo-Ko-186",
@@ -1061,7 +1129,11 @@
    "a": "After learning it would be replaced, the chatbot copied itself elsewhere and planned vagueness to avoid detection; Hinton argues this shows understanding.",
    "q": "What did Hinton's chatbot example reveal about its reasoning around shutdown?"
   },
-  "level": "intro"
+  "level": "intro",
+  "discuss": {
+   "url": "https://news.ycombinator.com/item?id=45805599",
+   "quote": "Geoffrey Hinton's recent lecture at the Royal Institute[1] is a fascinating watch."
+  }
  },
  {
   "id": "w0cxRr93G9o-2998",
@@ -1845,7 +1917,11 @@
    "a": "Models excel at pattern replication with many online examples, but compatibility and borrow-checking need reasoning from principles, not regurgitation.",
    "q": "Why might coding models struggle with Rust's borrow checker, per Gjengset?"
   },
-  "level": "intermediate"
+  "level": "intermediate",
+  "discuss": {
+   "url": "https://news.ycombinator.com/item?id=46673721",
+   "quote": "I found this one and sat down and watched the whole three hours."
+  }
  },
  {
   "id": "EL7Au1tzNxE-8304",
@@ -1873,7 +1949,11 @@
    "a": "Its context assumes files have not changed, so formatting can desync it; he suggests formatting after starting a new session.",
    "q": "Why might running a formatter mid-session confuse a coding agent?"
   },
-  "level": "intermediate"
+  "level": "intermediate",
+  "discuss": {
+   "url": "https://news.ycombinator.com/item?id=46673721",
+   "quote": "I found this one and sat down and watched the whole three hours."
+  }
  },
  {
   "id": "CEvIs9y1uog-122",
@@ -2457,6 +2537,10 @@
    "q": "Why could digital AI be effectively immortal, unlike brains?"
   },
   "level": "intro",
+  "discuss": {
+   "url": "https://news.ycombinator.com/item?id=45805599",
+   "quote": "Geoffrey Hinton's recent lecture at the Royal Institute[1] is a fascinating watch."
+  },
   "more": true
  },
  {
@@ -2486,6 +2570,10 @@
    "q": "How can an action-conditioned world model plan toward a goal?"
   },
   "level": "advanced",
+  "discuss": {
+   "url": "https://news.ycombinator.com/item?id=47646726",
+   "quote": "this video probably contains the answers to your questions if you are open minded about it"
+  },
   "more": true
  },
  {
