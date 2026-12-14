@@ -936,8 +936,39 @@ def cmd_reads_apply(args):
             by_id[cid]["reads"] = keep   # a link must be copied exactly from the description
             n += 1
             picked += bool(keep)
+    # arXiv links: the paper's real title from arXiv, not the description's wording, and the abstract page, not the PDF
+    reads = [r for c in by_id.values() for r in c.get("reads", []) if ARXIV_ID.search(r["url"])]
+    if reads:
+        titles = arxiv_titles(ARXIV_ID.search(r["url"]).group(1) for r in reads)
+        for r in reads:
+            aid = ARXIV_ID.search(r["url"]).group(1)
+            r["url"] = f"https://arxiv.org/abs/{aid}"
+            if aid in titles:
+                t = titles[aid]
+                r["label"], r["kind"] = (t if len(t) <= 70 else t[:68].rsplit(" ", 1)[0] + "…"), "paper"
     save_cache(cache)
     print(f"applied reads to {n} clips ({picked} with at least one link); models: {', '.join(sorted(models))}")
+
+
+ARXIV_ID = re.compile(r"arxiv\.org/(?:abs|pdf|html)/(\d{4}\.\d{4,5})")
+
+
+def arxiv_titles(ids):
+    """{arxiv id: title} from arXiv's own API, cached in data/arxiv_titles.json."""
+    f = DATA / "arxiv_titles.json"
+    known = jload(f, {})
+    need = sorted(set(ids) - set(known))
+    for i in range(0, len(need), 50):
+        r = requests.get("https://export.arxiv.org/api/query",
+                         params={"id_list": ",".join(need[i:i + 50]), "max_results": 50}, timeout=30)
+        r.raise_for_status()
+        for entry in re.findall(r"<entry>(.*?)</entry>", r.text, re.S):
+            aid = re.search(r"<id>http://arxiv\.org/abs/(\d{4}\.\d{4,5})", entry)
+            title = re.search(r"<title>(.*?)</title>", entry, re.S)
+            if aid and title:
+                known[aid.group(1)] = html.unescape(re.sub(r"\s+", " ", title.group(1)).strip())
+    jsave(f, known)
+    return known
 
 
 STANCE_RANK = {"strong_rec": 0, "rec": 1, "reference": 2}
