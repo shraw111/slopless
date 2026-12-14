@@ -462,6 +462,22 @@
     body.has-mode:not(.immersive) .card[data-i] { padding-top: calc(var(--top) + 48px); }
   }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  /* calmer card: one accent at a time, quiet controls */
+  .cc, .speed { background: rgba(0,0,0,.45); opacity: .8; font-weight: 700; }
+  .cc[aria-pressed="true"] { background: rgba(0,0,0,.45); color: #fff; opacity: .9; }
+  .cc[aria-pressed="false"] { opacity: .45; text-decoration: line-through; }
+  .cc[data-none] { opacity: .45; text-decoration: line-through; }
+  .fs { background: rgba(0,0,0,.45); opacity: .8; }
+  .meta-top .lvl { background: none; padding: 0; color: var(--muted); font-weight: 600; }
+  .src { -webkit-line-clamp: 1; font-size: 13.5px; }
+  .src .ch { font-weight: 600; color: var(--text); }
+  .title-link { text-decoration: none; color: var(--muted); }
+  .sum { color: rgba(255,255,255,.78); }
+  .sum-more { color: var(--muted); font-weight: 500; font-size: 12.5px; }
+  .actions .pill-btn { background: rgba(255,255,255,.08); }
+  .actions .more-toggle { letter-spacing: .1em; padding-left: 14px; padding-right: 14px; }
+  .chip.recall { display: inline-flex; align-items: center; gap: 5px; }
+  .chip.recall svg { width: 15px; height: 15px; fill: var(--accent); }
 </style>
 </head>
 <body>
@@ -659,11 +675,13 @@ function renderChips() {
   const count = (id) => clips.filter((c) => c.topic === id && available(c)).length;
   const st = streak(), newN = clips.filter((c) => isNew(c) && available(c)).length;
   $("#chips").innerHTML = todayChip() +
-    (clips.some((c) => c.quiz) ? `<button class="chip streak${st.today ? " on" : ""}" data-id="streak" aria-label="Learning streak: ${st.n} day${st.n === 1 ? "" : "s"}${st.today ? ", done today" : ""}">${ICON.bolt}${st.n}</button>` : "") +
+    (recallDue ? `<button class="chip recall" data-id="recall">${ICON.brain}Recall<span class="n">${recallDue}</span></button>` : "") +
+    (st.n > 0 ? `<button class="chip streak${st.today ? " on" : ""}" data-id="streak" aria-label="Learning streak: ${st.n} day${st.n === 1 ? "" : "s"}${st.today ? ", done today" : ""}">${ICON.bolt}${st.n}</button>` : "") +
+    (weekDue ? `<button class="chip" data-id="week">Your week</button>` : "") +
     (newN ? `<button class="chip newchip" data-id="new" aria-pressed="${feedMode === "new"}">New<span class="n">${newN}</span></button>` : "") +
     (topics.length > 1 ? `<button class="chip" data-id="*" aria-pressed="${all}">Mix</button>` : "") +
     topics.map((t) => `<button class="chip" data-id="${esc(t.id)}" aria-pressed="${!historyOpen && !searchOpen && !sheetOpen && feedMode !== "today" && !all && selected.includes(t.id) && selected.length < topics.length}">
-      ${esc(t.name)}<span class="n">${count(t.id)}</span></button>`).join("") +
+      ${esc(t.name)}${count(t.id) ? `<span class="n">${count(t.id)}</span>` : ""}</button>`).join("") +
     `<button class="chip lvlchip" data-id="level" aria-pressed="${level !== "any"}" aria-label="Level">${esc(LEVEL_NAME[level])}</button>` +
     `<button class="chip hist" data-id="browse" aria-pressed="${sheetOpen === "browse"}" aria-label="Browse">${ICON.grid}</button>` +
     `<button class="chip icon" data-id="search" aria-pressed="${searchOpen}" aria-label="Search">${ICON.search}</button>` +
@@ -673,6 +691,8 @@ function renderChips() {
 $("#chips").addEventListener("click", (e) => {
   const b = e.target.closest(".chip"); if (!b) return;
   if (b.dataset.id === "streak") { openStreak(); return; }
+  if (b.dataset.id === "recall") { openRecall(); return; }
+  if (b.dataset.id === "week") { openWeek(); return; }
   if (b.dataset.id === "new") { feedMode === "new" ? (renderFeed(), renderChips()) : openNew(); return; }
   if (b.dataset.id === "today") { feedMode === "today" ? (renderFeed(), renderChips()) : openToday(); return; }
   if (b.dataset.id === "history") { historyOpen ? closeHistory() : openHistory(); return; }
@@ -781,11 +801,8 @@ function reasonOf(c) {
     if (w?.watched) return { text: `Close to ${w.subj}, which you watched`, cls: "you" };
     if (ch?.watched) return { text: `You watched ${n(ch.watched)} from ${c.channel}`, cls: "you" };
   }
-  const sub = `rated ${c.substance}/10 for substance`;
-  if (isNew(c)) return { text: `New this week, ${sub}`, cls: "" };
-  if (c.substance >= 9) return { text: `Top pick: ${sub}`, cls: "" };
-  if (c.hn) return { text: `Talked about on Hacker News, ${sub}`, cls: "" };
-  return { text: sub[0].toUpperCase() + sub.slice(1), cls: "" };
+  if (c.substance >= 9) return { text: `Top pick: rated ${c.substance}/10 for substance`, cls: "" };
+  return null;   // the default order needs no explanation
 }
 function resetTaste() {
   const prev = { since: tasteSince, base: tasteBase };
@@ -832,12 +849,12 @@ const readsHTML = (c) => !(c.reads?.length || c.discuss) ? "" : `<p class="reads
 let order = [];
 const topicName = () => Object.fromEntries(topics.map((t) => [t.id, t.name]));
 function cardHTML(c, i, name) {
-  const hasMore = !!moreOptions(c, i);
+  let rs;
   return `
     <article class="card" data-i="${i}" data-vid="${esc(c.vid)}">
       <div class="bg"></div>
       <div class="meta-top">${tagOf[c.id] ? `<span class="step-tag ${tagOf[c.id].cls}">${esc(tagOf[c.id].text)}</span>` : ""}${isNew(c) ? `<span class="new">New</span>` : ""}<span class="tag">${esc(name[c.topic])}</span><span>·</span><span>${fmtTime(c.end - c.start)}</span>${c.short ? `<span>·</span><span class="lvl">Short</span>` : ""}${c.level ? `<span>·</span><span class="lvl">${LEVEL_NAME[c.level]}</span>` : ""}</div>
-      ${!feedMode || feedMode === "today" ? (({ text, cls }) => `<p class="reason ${cls}">${ICON.spark}<span>${esc(text)}</span></p>`)(reasonOf(c)) : ""}
+      ${(!feedMode || feedMode === "today") && (rs = reasonOf(c)) ? `<p class="reason ${rs.cls}">${ICON.spark}<span>${esc(rs.text)}</span></p>` : ""}
       <h2 class="hook">${esc(c.hook)}</h2>
       <div class="stage${c.short ? " vert" : ""}">
         <div class="slot"></div>
@@ -854,18 +871,16 @@ function cardHTML(c, i, name) {
       <div class="src"><span class="ch" role="link" tabindex="0" data-ch="${esc(c.channel)}">${esc(c.channel)}</span> · <a class="title-link" href="https://www.youtube.com/watch?v=${esc(c.vid)}&t=${c.start}s"
         target="_blank" rel="noopener" title="Watch the full video on YouTube">${esc(c.title)}</a></div>
       ${c.summary ? `<button class="sum" aria-expanded="false">
-          ${c.context ? `<b class="ctx-l">Why watch</b>` : ""}
           <span class="sum-text">${hiNums(c.context || c.summary)}</span>
           ${c.context ? `<span class="sum-extra"><span class="sum-detail">${hiNums(c.summary)}</span>` : `<span class="sum-extra">`}
             ${(c.points || []).length ? `<ul class="points">${c.points.map((x) => `<li>${hiNums(x)}</li>`).join("")}</ul>` : ""}</span>
           <span class="sum-more">${c.context ? "Details" : "Key points"}</span>
-        </button>` : c.context ? `<p class="sum static"><b class="ctx-l">Why watch</b>${hiNums(c.context)}</p>` : `<p class="why">${hiNums(c.why)}</p>`}
+        </button>` : c.context ? `<p class="sum static">${hiNums(c.context)}</p>` : `<p class="why">${hiNums(c.why)}</p>`}
       ${readsHTML(c)}
       <div class="actions">
         <button class="pill-btn save" aria-pressed="${isSaved(c)}">${isSaved(c) ? ICON.bookmarkOn : ICON.bookmark}<span>${isSaved(c) ? "Saved" : "Save"}</span></button>
-        <button class="pill-btn share">${ICON.share}<span>Share</span></button>
-        <button class="pill-btn flag" aria-label="Bad cut">${ICON.flag}</button>
-        ${hasMore ? `<button class="pill-btn more-toggle" data-i="${i}" aria-expanded="false">More ▾</button>` : ""}
+        <button class="pill-btn share" aria-label="Share">${ICON.share}</button>
+        <button class="pill-btn more-toggle" data-i="${i}" aria-expanded="false" aria-label="More">•••</button>
       </div>
     </article>`;
 }
@@ -1051,8 +1066,8 @@ function updateCCLabel(p, card) {
   if (!captions) { b.textContent = "CC"; return; }
   let t = null; try { t = p.getOption("captions", "track"); } catch {}
   const s = ccInfo.get(p);
-  if (t && t.languageCode) b.textContent = `CC·${t.languageCode.slice(0, 2).toUpperCase()}`;
-  else if (s && Date.now() - s.t0 > 6000) b.textContent = "CC·–";
+  if (t && t.languageCode) { b.textContent = "CC"; delete b.dataset.none; }
+  else if (s && Date.now() - s.t0 > 6000) b.dataset.none = "1";
 }
 function setCaptions(on) {
   captions = on; store.set("captions", on);
@@ -1563,17 +1578,19 @@ function toggleMore(card) {
   const i = +card.dataset.i, c = order[i], row = card.querySelector(".actions"), btn = row.querySelector(".more-toggle");
   const open_ = row.querySelector(".more-menu");
   if (open_) { open_.remove(); btn.setAttribute("aria-expanded", "false"); return; }
-  const o = moreOptions(c, i); if (!o) return;
+  const o = moreOptions(c, i) || {};
   row.insertAdjacentHTML("beforeend", `<div class="more-menu">
     ${o.next ? `<button data-act="next">Next clip from this talk · ${o.next} more</button>` : ""}
     ${o.talk ? `<button data-act="talk">Whole talk in order · ${o.talk.n} clips · ${o.talk.mins} min</button>` : ""}
     ${o.subject ? `<button data-act="subject">More on ${esc(c.subject)} · ${o.subject}</button>` : ""}
     ${o.path ? `<button data-act="path">Learning path · ${esc(o.path.title)} · step ${o.path.step} of ${o.path.n}</button>` : ""}
-    ${o.debate ? `<button data-act="debate">Debate · ${esc(o.debate.question)}</button>` : ""}</div>`);
+    ${o.debate ? `<button data-act="debate">Debate · ${esc(o.debate.question)}</button>` : ""}
+    <button data-act="flag">Bad cut… (starts late, ends mid-sentence)</button></div>`);
   btn.setAttribute("aria-expanded", "true");
 }
 function moreAction(act, card) {
   const i = +card.dataset.i, c = order[i];
+  if (act === "flag") { card.querySelector(".more-menu")?.remove(); askBadCut(card); return; }
   if (act === "next") { playMore(i); return; }
   if (act === "talk") {   // every clip of this video, in the order they appear in it
     const list = clips.filter((x) => x.vid === c.vid && clipOk(x)).sort((a, b) => a.start - b.start);
@@ -1691,7 +1708,7 @@ function weekRecap() {
            mastered: Object.entries(mastered).filter(([, t]) => t >= since).map(([k]) => k), best };
 }
 function openWeek() {
-  const r = weekRecap(); store.set("weekSeen", Date.now()); $("#week-pill").hidden = true;
+  const r = weekRecap(); store.set("weekSeen", Date.now()); weekDue = false;
   openSheet("week", "Your week", `
     <div class="wk-grid">
       <div><b>${r.clips}</b><span>clips</span></div><div><b>${r.min}</b><span>minutes</span></div>
@@ -1730,9 +1747,9 @@ async function shareWeek() {
   setTimeout(() => URL.revokeObjectURL(a.href), 4000); toast("Saved the image");
 }
 function updateWeekPill() {   // once a week, when there's a week worth looking at
-  const due = Date.now() - store.get("weekSeen", 0) > 6 * 864e5 && weekStats().n >= 3;
-  $("#week-pill").hidden = !due;
-  if (due) $("#week-pill").innerHTML = `${ICON.spark}Your week`;
+  weekDue = Date.now() - store.get("weekSeen", 0) > 6 * 864e5 && weekStats().n >= 3;
+  $("#week-pill").hidden = true;
+  renderChips();
 }
 
 // ---------- New clips since your last visit
@@ -2324,7 +2341,7 @@ function openRecall() {
 function showQuestion() {
   const box = $("#rq");
   if (rqi >= rq.length) {
-    store.set("recallDay", today()); $("#recall-pill").hidden = true;
+    store.set("recallDay", today()); recallDue = 0; renderChips();
     box.innerHTML = `<div class="rq-done"><h3>Done for today ✓</h3><p class="h-empty">Ideas you missed come back tomorrow; the ones you knew come back later and later.</p>
       <button class="btn sheet-close">Back to the feed</button></div>`; return;
   }
@@ -2346,10 +2363,11 @@ function gradeRecall(knew) {
   const msg = logAnswer(c, knew); if (msg) toast(msg);
   rqi++; showQuestion();
 }
+let recallDue = 0, weekDue = false;
 function updateRecallPill() {
-  const due = store.get("recallDay", "") !== today() && recallQueue().length > 0;
-  $("#recall-pill").hidden = !due;
-  if (due) $("#recall-pill").innerHTML = `${ICON.brain}Recall · ${recallQueue().length}`;
+  recallDue = store.get("recallDay", "") !== today() ? recallQueue().length : 0;
+  $("#recall-pill").hidden = true;
+  renderChips();
 }
 $("#recall-pill").addEventListener("click", openRecall);
 $("#week-pill").addEventListener("click", openWeek);
@@ -2444,7 +2462,7 @@ $("#feed").addEventListener("click", (e) => {
   const ch = e.target.closest(".ch"); if (ch) { openChannel(ch.dataset.ch); return; }
   if (e.target.closest(".fs")) { toggleImmersive(); return; }
   if (e.target.closest(".cc")) {
-    if (captions && e.target.closest(".cc").textContent.includes("–")) { toast("YouTube isn't offering captions for this clip"); return; }
+    if (captions && e.target.closest(".cc").dataset.none) { toast("YouTube isn't offering captions for this clip"); return; }
     setCaptions(!captions); return;
   }
   if (e.target.closest(".speed")) {
